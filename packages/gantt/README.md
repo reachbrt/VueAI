@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="https://aivue.netlify.app"><img src="https://raw.githubusercontent.com/reachbrt/VueAI/main/brand/studio-bar.svg" alt="VueAI" width="100%"></a>
+</p>
+
 # @aivue/gantt
 
 A project timeline for Vue. Show task groups, dates, progress, and finish-to-start links, then ask the plan in plain language.

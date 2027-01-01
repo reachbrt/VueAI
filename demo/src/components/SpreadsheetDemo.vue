@@ -4,7 +4,7 @@
       Edit a cell, write an expression in the formula bar, and ask the sheet.
       {{ client ? 'The prompt uses the model, and falls back to the sheet actions if the model cannot answer.' : 'The prompt runs on the sheet itself, with no key required.' }}
     </p>
-    <AiSpreadsheet :model-value="book" :client="client" theme="dark" />
+    <AiSpreadsheet :model-value="book" :client="client" theme="light" />
   </div>
 </template>
 
@@ -41,5 +41,5 @@ const client = computed(() => {
 
 <style scoped>
 .spreadsheet-demo { display: grid; gap: 12px; }
-.spreadsheet-demo__copy { margin: 0; color: #a1a1aa; }
+.spreadsheet-demo__copy { margin: 0; color: #52525b; }
 </style>

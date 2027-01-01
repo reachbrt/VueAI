@@ -1,7 +1,7 @@
 <template>
   <div class="stage">
     <div class="stage-copy">
-      <p class="eyebrow">Page copilot</p>
+      <p class="kicker"><span>[ 006 ]</span> Page copilot</p>
       <h2>It works on the screen you are looking at.</h2>
       <p class="lede">Ask for the overdue invoices, a reminder, or a refund. The agent filters the table, writes the artifact, and stops when money would move.</p>
       <div class="prompt-row">

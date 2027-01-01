@@ -1,19 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="VueAI, the agent runtime for Vue">
-  <rect width="1200" height="420" fill="#000000"/>
-  <circle cx="1040" cy="36" r="260" fill="#34d399" opacity="0.12"/>
-  <g opacity="0.35" stroke="#34d399">
-    <path d="M760 70v280M820 70v280M880 70v280M940 70v280M1000 70v280M1060 70v280M1120 70v280"/>
-    <path d="M740 110h400M740 170h400M740 230h400M740 290h400"/>
-  </g>
-  <g fill="none" stroke="#34d399" stroke-width="1.4" transform="translate(78,78)">
-    <circle r="3" fill="#34d399" stroke="none"/>
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#09090b" stroke-opacity="0.06"/>
+    </pattern>
+    <pattern id="dots" width="120" height="120" patternUnits="userSpaceOnUse">
+      <circle cx="18" cy="22" r="1.4" fill="#059669" fill-opacity="0.35"/>
+      <circle cx="86" cy="74" r="1.1" fill="#09090b" fill-opacity="0.18"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="420" fill="#ffffff"/>
+  <rect width="1200" height="420" fill="url(#grid)"/>
+  <rect width="1200" height="420" fill="url(#dots)"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#09090b"/>
+  <rect x="0" y="8" width="1200" height="3" fill="#059669"/>
+  <g fill="none" stroke="#059669" stroke-width="1.4" transform="translate(78,78)">
+    <circle r="3" fill="#059669" stroke="none"/>
     <ellipse rx="14" ry="5.2" transform="rotate(-32)"/>
     <ellipse rx="14" ry="5.2" transform="rotate(58)"/>
   </g>
-  <text x="108" y="86" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="28">VueAI</text>
-  <text x="72" y="148" fill="#34d399" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" letter-spacing="3.2">AGENT RUNTIME FOR VUE</text>
-  <text x="72" y="214" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="52" font-weight="500">A component suite</text>
-  <text x="72" y="274" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="52" font-weight="500">the agent can call,</text>
-  <text x="72" y="334" fill="#34d399" font-family="ui-sans-serif, system-ui, sans-serif" font-size="52" font-weight="500">on the page it is in.</text>
-  <text x="72" y="380" fill="#a1a1aa" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18">Streaming, tools, approvals, and your own Vue components.</text>
+  <text x="108" y="86" fill="#09090b" font-family="Georgia, 'Times New Roman', serif" font-size="28">VueAI</text>
+  <text x="1128" y="84" fill="#52525b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" letter-spacing="2.4" text-anchor="end">[ 000 ]  /  29 PACKAGES</text>
+  <text x="72" y="148" fill="#059669" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" letter-spacing="3.2">AGENT RUNTIME FOR VUE</text>
+  <text x="72" y="214" fill="#09090b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="52" font-weight="500">A component suite</text>
+  <text x="72" y="274" fill="#09090b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="52" font-weight="500">the agent can call,</text>
+  <text x="72" y="334" fill="#059669" font-family="ui-sans-serif, system-ui, sans-serif" font-size="52" font-weight="500">on the page it is in.</text>
+  <text x="72" y="380" fill="#52525b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18">Streaming, tools, approvals, and your own Vue components.</text>
 </svg>

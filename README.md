@@ -11,33 +11,33 @@
   </p>
 
   <p>
-    <a href="https://aivue.netlify.app"><img src="https://img.shields.io/badge/studio-live-34d399?style=for-the-badge&labelColor=09090b" alt="Studio"></a>
-    <a href="https://www.npmjs.com/org/aivue"><img src="https://img.shields.io/badge/npm-%40aivue-34d399?style=for-the-badge&logo=npm&logoColor=white&labelColor=09090b" alt="npm"></a>
-    <a href="https://github.com/reachbrt/VueAI/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-ffffff?style=for-the-badge&labelColor=09090b" alt="MIT License"></a>
-    <a href="https://github.com/reachbrt/VueAI/stargazers"><img src="https://img.shields.io/github/stars/reachbrt/VueAI?style=for-the-badge&logo=github&color=34d399&labelColor=09090b" alt="GitHub Stars"></a>
+    <a href="https://aivue.netlify.app"><img src="https://img.shields.io/badge/studio-live-059669?style=for-the-badge&labelColor=f4f4f5" alt="Studio"></a>
+    <a href="https://www.npmjs.com/org/aivue"><img src="https://img.shields.io/badge/npm-%40aivue-059669?style=for-the-badge&logo=npm&logoColor=white&labelColor=f4f4f5" alt="npm"></a>
+    <a href="https://github.com/reachbrt/VueAI/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-09090b?style=for-the-badge&labelColor=f4f4f5" alt="MIT License"></a>
+    <a href="https://github.com/reachbrt/VueAI/stargazers"><img src="https://img.shields.io/github/stars/reachbrt/VueAI?style=for-the-badge&logo=github&color=059669&labelColor=f4f4f5" alt="GitHub Stars"></a>
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/Vue.js-2%20%26%203-34d399?style=flat-square&logo=vue.js&logoColor=white&labelColor=09090b" alt="Vue.js">
-    <img src="https://img.shields.io/badge/TypeScript-Ready-ffffff?style=flat-square&logo=typescript&logoColor=black&labelColor=09090b" alt="TypeScript">
-    <img src="https://img.shields.io/badge/OpenAI-Supported-34d399?style=flat-square&logo=openai&logoColor=white&labelColor=09090b" alt="OpenAI">
-    <img src="https://img.shields.io/badge/Claude-Supported-ffffff?style=flat-square&logo=anthropic&logoColor=black&labelColor=09090b" alt="Claude">
-    <img src="https://img.shields.io/badge/Gemini-Supported-34d399?style=flat-square&logo=google&logoColor=white&labelColor=09090b" alt="Gemini">
-    <img src="https://img.shields.io/badge/Ollama-Supported-ffffff?style=flat-square&logo=ollama&logoColor=white&labelColor=09090b" alt="Ollama">
-    <img src="https://img.shields.io/badge/Hugging%20Face-Supported-34d399?style=flat-square&logo=huggingface&logoColor=white&labelColor=09090b" alt="Hugging Face">
+    <img src="https://img.shields.io/badge/Vue.js-2%20%26%203-059669?style=flat-square&logo=vue.js&logoColor=white&labelColor=f4f4f5" alt="Vue.js">
+    <img src="https://img.shields.io/badge/TypeScript-Ready-09090b?style=flat-square&logo=typescript&logoColor=black&labelColor=f4f4f5" alt="TypeScript">
+    <img src="https://img.shields.io/badge/OpenAI-Supported-059669?style=flat-square&logo=openai&logoColor=white&labelColor=f4f4f5" alt="OpenAI">
+    <img src="https://img.shields.io/badge/Claude-Supported-09090b?style=flat-square&logo=anthropic&logoColor=black&labelColor=f4f4f5" alt="Claude">
+    <img src="https://img.shields.io/badge/Gemini-Supported-059669?style=flat-square&logo=google&logoColor=white&labelColor=f4f4f5" alt="Gemini">
+    <img src="https://img.shields.io/badge/Ollama-Supported-09090b?style=flat-square&logo=ollama&logoColor=white&labelColor=f4f4f5" alt="Ollama">
+    <img src="https://img.shields.io/badge/Hugging%20Face-Supported-059669?style=flat-square&logo=huggingface&logoColor=white&labelColor=f4f4f5" alt="Hugging Face">
   </p>
 
   <p>
     <a href="https://aivue.netlify.app/"><img src="https://img.shields.io/netlify/5cb37fa7-9ee1-4af6-9ff4-d34ff0322ded?style=flat-square&logo=netlify" alt="Netlify Status"></a>
-    <a href="https://github.com/reachbrt/VueAI/issues"><img src="https://img.shields.io/github/issues/reachbrt/VueAI?style=flat-square&color=34d399&labelColor=09090b" alt="GitHub Issues"></a>
-    <a href="https://www.npmjs.com/package/@aivue/core"><img src="https://img.shields.io/npm/dm/@aivue/core?style=flat-square&color=34d399&labelColor=09090b&label=core%20downloads" alt="npm downloads"></a>
-    <a href="https://github.com/reachbrt/VueAI/network/members"><img src="https://img.shields.io/github/forks/reachbrt/VueAI?style=flat-square&logo=github&color=ffffff&labelColor=09090b" alt="GitHub Forks"></a>
+    <a href="https://github.com/reachbrt/VueAI/issues"><img src="https://img.shields.io/github/issues/reachbrt/VueAI?style=flat-square&color=059669&labelColor=f4f4f5" alt="GitHub Issues"></a>
+    <a href="https://www.npmjs.com/package/@aivue/core"><img src="https://img.shields.io/npm/dm/@aivue/core?style=flat-square&color=059669&labelColor=f4f4f5&label=core%20downloads" alt="npm downloads"></a>
+    <a href="https://github.com/reachbrt/VueAI/network/members"><img src="https://img.shields.io/github/forks/reachbrt/VueAI?style=flat-square&logo=github&color=09090b&labelColor=f4f4f5" alt="GitHub Forks"></a>
   </p>
 
   <p>
-    <a href="https://aivue.netlify.app/" target="_blank"><img src="https://img.shields.io/badge/Live_demo-aivue.netlify.app-34d399?style=for-the-badge&labelColor=09090b" alt="Live Demo"></a>
-    <a href="#-quick-start"><img src="https://img.shields.io/badge/Quick_start-begin-ffffff?style=for-the-badge&labelColor=09090b" alt="Quick Start"></a>
-    <a href="https://github.com/reachbrt/VueAI/issues/new" target="_blank"><img src="https://img.shields.io/badge/Report_a_bug-GitHub-34d399?style=for-the-badge&labelColor=09090b" alt="Report Bug"></a>
+    <a href="https://aivue.netlify.app/" target="_blank"><img src="https://img.shields.io/badge/Live_demo-aivue.netlify.app-059669?style=for-the-badge&labelColor=f4f4f5" alt="Live Demo"></a>
+    <a href="#-quick-start"><img src="https://img.shields.io/badge/Quick_start-begin-09090b?style=for-the-badge&labelColor=f4f4f5" alt="Quick Start"></a>
+    <a href="https://github.com/reachbrt/VueAI/issues/new" target="_blank"><img src="https://img.shields.io/badge/Report_a_bug-GitHub-059669?style=for-the-badge&labelColor=f4f4f5" alt="Report Bug"></a>
   </p>
 
   <h3>If this project is useful, a star helps.</h3>
@@ -168,12 +168,12 @@ Regular updates, bug fixes, and new features. Community-driven with responsive m
 |--------|-------|
 | 📦 **Total Packages** | 29 packages |
 | 🚀 **npm organization** | [@aivue](https://www.npmjs.com/org/aivue) |
-| ⭐ **GitHub Stars** | ![GitHub Stars](https://img.shields.io/github/stars/reachbrt/VueAI?style=social&color=34d399&labelColor=09090b) |
-| 🍴 **Forks** | ![GitHub Forks](https://img.shields.io/github/forks/reachbrt/VueAI?style=social&color=34d399&labelColor=09090b) |
-| 📥 **npm Downloads** | ![npm](https://img.shields.io/npm/dt/@aivue/core?color=34d399&labelColor=09090b) |
-| 🐛 **Open Issues** | ![GitHub Issues](https://img.shields.io/github/issues/reachbrt/VueAI?color=34d399&labelColor=09090b) |
-| ✅ **Closed Issues** | ![GitHub Closed Issues](https://img.shields.io/github/issues-closed/reachbrt/VueAI?color=34d399&labelColor=09090b) |
-| 🔄 **Pull Requests** | ![GitHub PRs](https://img.shields.io/github/issues-pr/reachbrt/VueAI?color=34d399&labelColor=09090b) |
+| ⭐ **GitHub Stars** | ![GitHub Stars](https://img.shields.io/github/stars/reachbrt/VueAI?style=social&color=059669&labelColor=f4f4f5) |
+| 🍴 **Forks** | ![GitHub Forks](https://img.shields.io/github/forks/reachbrt/VueAI?style=social&color=059669&labelColor=f4f4f5) |
+| 📥 **npm Downloads** | ![npm](https://img.shields.io/npm/dt/@aivue/core?color=059669&labelColor=f4f4f5) |
+| 🐛 **Open Issues** | ![GitHub Issues](https://img.shields.io/github/issues/reachbrt/VueAI?color=059669&labelColor=f4f4f5) |
+| ✅ **Closed Issues** | ![GitHub Closed Issues](https://img.shields.io/github/issues-closed/reachbrt/VueAI?color=059669&labelColor=f4f4f5) |
+| 🔄 **Pull Requests** | ![GitHub PRs](https://img.shields.io/github/issues-pr/reachbrt/VueAI?color=059669&labelColor=f4f4f5) |
 | 📝 **License** | MIT |
 | 🏗️ **Build Status** | ![Netlify](https://img.shields.io/netlify/5cb37fa7-9ee1-4af6-9ff4-d34ff0322ded) |
 
@@ -191,7 +191,7 @@ Regular updates, bug fixes, and new features. Community-driven with responsive m
 
 **Try the suite in the studio: live examples, code, and the agent on the page.**
 
-[![Demo Screenshot](https://img.shields.io/badge/🎥_Watch_Demo-Click_Here-FF6B6B?style=for-the-badge&color=34d399&labelColor=09090b)](https://aivue.netlify.app/)
+[![Demo Screenshot](https://img.shields.io/badge/🎥_Watch_Demo-Click_Here-FF6B6B?style=for-the-badge&color=059669&labelColor=f4f4f5)](https://aivue.netlify.app/)
 
 </div>
 
@@ -390,7 +390,7 @@ async function onSend(text) {
   <div class="component-card">
     <div class="card-header">
       <img src="demo/src/assets/images/chatbot-illustration.svg" width="60" height="60" alt="Chatbot">
-      <h3>@aivue/chatbot <a href="https://www.npmjs.com/package/@aivue/chatbot"><img src="https://img.shields.io/npm/v/@aivue/chatbot.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a> <a href="https://www.npmjs.com/package/@aivue/chatbot"><img src="https://img.shields.io/npm/d18m/%40aivue%2Fchatbot?color=34d399&labelColor=09090b" alt="NPM Downloads"></a></h3>
+      <h3>@aivue/chatbot <a href="https://www.npmjs.com/package/@aivue/chatbot"><img src="https://img.shields.io/npm/v/@aivue/chatbot.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a> <a href="https://www.npmjs.com/package/@aivue/chatbot"><img src="https://img.shields.io/npm/d18m/%40aivue%2Fchatbot?color=059669&labelColor=f4f4f5" alt="NPM Downloads"></a></h3>
     </div>
     <div class="card-features">
       <ul>
@@ -436,7 +436,7 @@ const aiClient = new AIClient({
   <div class="component-card">
     <div class="card-header">
       <img src="demo/src/assets/images/autosuggest-illustration.svg" width="60" height="60" alt="Autosuggest">
-      <h3>@aivue/autosuggest <a href="https://www.npmjs.com/package/@aivue/autosuggest"><img src="https://img.shields.io/npm/v/@aivue/autosuggest.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a> <a href="https://www.npmjs.com/package/@aivue/autosuggest"><img src="https://img.shields.io/npm/d18m/%40aivue%2Fautosuggest?color=34d399&labelColor=09090b" alt="NPM Downloads"></a></h3>
+      <h3>@aivue/autosuggest <a href="https://www.npmjs.com/package/@aivue/autosuggest"><img src="https://img.shields.io/npm/v/@aivue/autosuggest.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a> <a href="https://www.npmjs.com/package/@aivue/autosuggest"><img src="https://img.shields.io/npm/d18m/%40aivue%2Fautosuggest?color=059669&labelColor=f4f4f5" alt="NPM Downloads"></a></h3>
     </div>
     <div class="card-features">
       <ul>
@@ -484,7 +484,7 @@ function handleSelect(suggestion) {
   <div class="component-card">
     <div class="card-header">
       <img src="demo/src/assets/images/smartform-illustration.svg" width="60" height="60" alt="SmartForm">
-      <h3>@aivue/smartform <a href="https://www.npmjs.com/package/@aivue/smartform"><img src="https://img.shields.io/npm/v/@aivue/smartform.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a> <a href="https://www.npmjs.com/package/@aivue/smartform"><img src="https://img.shields.io/npm/d18m/%40aivue%2Fsmartform?color=34d399&labelColor=09090b" alt="NPM Downloads"></a></h3>
+      <h3>@aivue/smartform <a href="https://www.npmjs.com/package/@aivue/smartform"><img src="https://img.shields.io/npm/v/@aivue/smartform.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a> <a href="https://www.npmjs.com/package/@aivue/smartform"><img src="https://img.shields.io/npm/d18m/%40aivue%2Fsmartform?color=059669&labelColor=f4f4f5" alt="NPM Downloads"></a></h3>
     </div>
     <div class="card-features">
       <ul>
@@ -546,7 +546,7 @@ function handleSubmit(data) {
   <div class="component-card">
     <div class="card-header">
       <img src="demo/src/assets/images/image-caption-illustration.svg" width="60" height="60" alt="Image Caption">
-      <h3>@aivue/image-caption <a href="https://www.npmjs.com/package/@aivue/image-caption"><img src="https://img.shields.io/npm/v/@aivue/image-caption.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a> <a href="https://www.npmjs.com/package/@aivue/image-caption"><img src="https://img.shields.io/npm/d18m/%40aivue%2Fimage-caption?color=34d399&labelColor=09090b" alt="NPM Downloads"></a></h3>
+      <h3>@aivue/image-caption <a href="https://www.npmjs.com/package/@aivue/image-caption"><img src="https://img.shields.io/npm/v/@aivue/image-caption.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a> <a href="https://www.npmjs.com/package/@aivue/image-caption"><img src="https://img.shields.io/npm/d18m/%40aivue%2Fimage-caption?color=059669&labelColor=f4f4f5" alt="NPM Downloads"></a></h3>
     </div>
     <div class="card-features">
       <ul>
@@ -591,7 +591,7 @@ function handleError(error) {
   <div class="component-card">
     <div class="card-header">
       <img src="demo/src/assets/images/analytics-illustration.svg" width="60" height="60" alt="Analytics">
-      <h3>@aivue/analytics <a href="https://www.npmjs.com/package/@aivue/analytics"><img src="https://img.shields.io/npm/v/@aivue/analytics.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a> <a href="https://www.npmjs.com/package/@aivue/analytics"><img src="https://img.shields.io/npm/d18m/%40aivue%2Fanalytics?color=34d399&labelColor=09090b" alt="NPM Downloads"></a></h3>
+      <h3>@aivue/analytics <a href="https://www.npmjs.com/package/@aivue/analytics"><img src="https://img.shields.io/npm/v/@aivue/analytics.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a> <a href="https://www.npmjs.com/package/@aivue/analytics"><img src="https://img.shields.io/npm/d18m/%40aivue%2Fanalytics?color=059669&labelColor=f4f4f5" alt="NPM Downloads"></a></h3>
     </div>
     <div class="card-features">
       <ul>
@@ -643,7 +643,7 @@ const analytics = useAnalytics({
   <div class="component-card">
     <div class="card-header">
       <img src="demo/src/assets/images/hero-illustration.svg" width="60" height="60" alt="Emotion UI">
-      <h3>@aivue/emotion-ui <a href="https://www.npmjs.com/package/@aivue/emotion-ui"><img src="https://img.shields.io/npm/v/@aivue/emotion-ui.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a> <a href="https://www.npmjs.com/package/@aivue/emotion-ui"><img src="https://img.shields.io/npm/d18m/%40aivue%2Femotion-ui?color=34d399&labelColor=09090b" alt="NPM Downloads"></a></h3>
+      <h3>@aivue/emotion-ui <a href="https://www.npmjs.com/package/@aivue/emotion-ui"><img src="https://img.shields.io/npm/v/@aivue/emotion-ui.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a> <a href="https://www.npmjs.com/package/@aivue/emotion-ui"><img src="https://img.shields.io/npm/d18m/%40aivue%2Femotion-ui?color=059669&labelColor=f4f4f5" alt="NPM Downloads"></a></h3>
     </div>
     <div class="card-features">
       <ul>
@@ -698,7 +698,7 @@ function handleSubmit() {
   <div class="component-card">
     <div class="card-header">
       <img src="demo/src/assets/images/hero-illustration.svg" width="60" height="60" alt="Doc Intelligence">
-      <h3>@aivue/doc-intelligence <a href="https://www.npmjs.com/package/@aivue/doc-intelligence"><img src="https://img.shields.io/npm/v/@aivue/doc-intelligence.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a> <a href="https://www.npmjs.com/package/@aivue/doc-intelligence"><img src="https://img.shields.io/npm/d18m/%40aivue%2Fdoc-intelligence?color=34d399&labelColor=09090b" alt="NPM Downloads"></a></h3>
+      <h3>@aivue/doc-intelligence <a href="https://www.npmjs.com/package/@aivue/doc-intelligence"><img src="https://img.shields.io/npm/v/@aivue/doc-intelligence.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a> <a href="https://www.npmjs.com/package/@aivue/doc-intelligence"><img src="https://img.shields.io/npm/d18m/%40aivue%2Fdoc-intelligence?color=059669&labelColor=f4f4f5" alt="NPM Downloads"></a></h3>
     </div>
     <div class="card-features">
       <ul>
@@ -755,7 +755,7 @@ async function handleUpload(file) {
   <div class="component-card">
     <div class="card-header">
       <img src="demo/src/assets/images/hero-illustration.svg" width="60" height="60" alt="Predictive Input">
-      <h3>@aivue/predictive-input <a href="https://www.npmjs.com/package/@aivue/predictive-input"><img src="https://img.shields.io/npm/v/@aivue/predictive-input.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a> <a href="https://www.npmjs.com/package/@aivue/predictive-input"><img src="https://img.shields.io/npm/d18m/%40aivue%2Fpredictive-input?color=34d399&labelColor=09090b" alt="NPM Downloads"></a></h3>
+      <h3>@aivue/predictive-input <a href="https://www.npmjs.com/package/@aivue/predictive-input"><img src="https://img.shields.io/npm/v/@aivue/predictive-input.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a> <a href="https://www.npmjs.com/package/@aivue/predictive-input"><img src="https://img.shields.io/npm/d18m/%40aivue%2Fpredictive-input?color=059669&labelColor=f4f4f5" alt="NPM Downloads"></a></h3>
     </div>
     <div class="card-features">
       <ul>
@@ -803,7 +803,7 @@ function handlePrediction(prediction) {
   <div class="component-card">
     <div class="card-header">
       <img src="demo/src/assets/images/scene-signal.svg" width="60" height="60" alt="Spreadsheet">
-      <h3>@aivue/spreadsheet <a href="https://www.npmjs.com/package/@aivue/spreadsheet"><img src="https://img.shields.io/npm/v/@aivue/spreadsheet.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a></h3>
+      <h3>@aivue/spreadsheet <a href="https://www.npmjs.com/package/@aivue/spreadsheet"><img src="https://img.shields.io/npm/v/@aivue/spreadsheet.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a></h3>
     </div>
     <div class="card-features">
       <ul>
@@ -862,7 +862,7 @@ import '@aivue/gantt/style.css';
   <div class="component-card">
     <div class="card-header">
       <img src="demo/src/assets/images/hero-illustration.svg" width="60" height="60" alt="Smart DataTable">
-      <h3>@aivue/smart-datatable <a href="https://www.npmjs.com/package/@aivue/smart-datatable"><img src="https://img.shields.io/npm/v/@aivue/smart-datatable.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a> <a href="https://www.npmjs.com/package/@aivue/smart-datatable"><img src="https://img.shields.io/npm/d18m/%40aivue%2Fsmart-datatable?color=34d399&labelColor=09090b" alt="NPM Downloads"></a></h3>
+      <h3>@aivue/smart-datatable <a href="https://www.npmjs.com/package/@aivue/smart-datatable"><img src="https://img.shields.io/npm/v/@aivue/smart-datatable.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a> <a href="https://www.npmjs.com/package/@aivue/smart-datatable"><img src="https://img.shields.io/npm/d18m/%40aivue%2Fsmart-datatable?color=059669&labelColor=f4f4f5" alt="NPM Downloads"></a></h3>
     </div>
     <div class="card-features">
       <ul>
@@ -922,7 +922,7 @@ const columns = [
   <div class="component-card">
     <div class="card-header">
       <img src="demo/src/assets/images/hero-illustration.svg" width="60" height="60" alt="360 Spin">
-      <h3>@aivue/360-spin <a href="https://www.npmjs.com/package/@aivue/360-spin"><img src="https://img.shields.io/npm/v/@aivue/360-spin.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a> <a href="https://www.npmjs.com/package/@aivue/360-spin"><img src="https://img.shields.io/npm/d18m/%40aivue%2F360-spin?color=34d399&labelColor=09090b" alt="NPM Downloads"></a></h3>
+      <h3>@aivue/360-spin <a href="https://www.npmjs.com/package/@aivue/360-spin"><img src="https://img.shields.io/npm/v/@aivue/360-spin.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a> <a href="https://www.npmjs.com/package/@aivue/360-spin"><img src="https://img.shields.io/npm/d18m/%40aivue%2F360-spin?color=059669&labelColor=f4f4f5" alt="NPM Downloads"></a></h3>
     </div>
     <div class="card-features">
       <ul>
@@ -969,7 +969,7 @@ const productImages = ref([
   <div class="component-card">
     <div class="card-header">
       <img src="demo/src/assets/images/hero-illustration.svg" width="60" height="80" alt="Browser LLM">
-      <h3>@aivue/browser-llm <a href="https://www.npmjs.com/package/@aivue/browser-llm"><img src="https://img.shields.io/npm/v/@aivue/browser-llm.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a> <a href="https://www.npmjs.com/package/@aivue/browser-llm"><img src="https://img.shields.io/npm/d18m/%40aivue%2Fbrowser-llm?color=34d399&labelColor=09090b" alt="NPM Downloads"></a></h3>
+      <h3>@aivue/browser-llm <a href="https://www.npmjs.com/package/@aivue/browser-llm"><img src="https://img.shields.io/npm/v/@aivue/browser-llm.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a> <a href="https://www.npmjs.com/package/@aivue/browser-llm"><img src="https://img.shields.io/npm/d18m/%40aivue%2Fbrowser-llm?color=059669&labelColor=f4f4f5" alt="NPM Downloads"></a></h3>
     </div>
     <div class="card-features">
       <ul>
@@ -1039,7 +1039,7 @@ async function handleStreamMessage(content) {
   <div class="component-card">
     <div class="card-header">
       <img src="demo/src/assets/images/scene-suite.svg" width="60" height="60" alt="Agent">
-      <h3>@aivue/agent <a href="https://www.npmjs.com/package/@aivue/agent"><img src="https://img.shields.io/npm/v/@aivue/agent.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a></h3>
+      <h3>@aivue/agent <a href="https://www.npmjs.com/package/@aivue/agent"><img src="https://img.shields.io/npm/v/@aivue/agent.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a></h3>
     </div>
     <div class="card-features">
       <ul>
@@ -1071,7 +1071,7 @@ const { messages, status, addUserMessage, play } = useAgent();
   <div class="component-card">
     <div class="card-header">
       <img src="demo/src/assets/images/scene-form.svg" width="60" height="60" alt="Writer">
-      <h3>@aivue/writer <a href="https://www.npmjs.com/package/@aivue/writer"><img src="https://img.shields.io/npm/v/@aivue/writer.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a></h3>
+      <h3>@aivue/writer <a href="https://www.npmjs.com/package/@aivue/writer"><img src="https://img.shields.io/npm/v/@aivue/writer.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a></h3>
     </div>
     <div class="card-features">
       <ul>
@@ -1104,7 +1104,7 @@ const client = new AIClient({ provider: 'openai', apiKey: import.meta.env.VITE_O
   <div class="component-card">
     <div class="card-header">
       <img src="demo/src/assets/images/hero-illustration.svg" width="60" height="60" alt="Summarizer">
-      <h3>@aivue/summarizer <a href="https://www.npmjs.com/package/@aivue/summarizer"><img src="https://img.shields.io/npm/v/@aivue/summarizer.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a></h3>
+      <h3>@aivue/summarizer <a href="https://www.npmjs.com/package/@aivue/summarizer"><img src="https://img.shields.io/npm/v/@aivue/summarizer.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a></h3>
     </div>
     <div class="card-features">
       <ul>
@@ -1128,7 +1128,7 @@ const client = new AIClient({ provider: 'openai', apiKey: import.meta.env.VITE_O
   <div class="component-card">
     <div class="card-header">
       <img src="demo/src/assets/images/hero-illustration.svg" width="60" height="60" alt="Translate">
-      <h3>@aivue/translate <a href="https://www.npmjs.com/package/@aivue/translate"><img src="https://img.shields.io/npm/v/@aivue/translate.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a></h3>
+      <h3>@aivue/translate <a href="https://www.npmjs.com/package/@aivue/translate"><img src="https://img.shields.io/npm/v/@aivue/translate.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a></h3>
     </div>
     <div class="card-features">
       <ul>
@@ -1152,7 +1152,7 @@ const client = new AIClient({ provider: 'openai', apiKey: import.meta.env.VITE_O
   <div class="component-card">
     <div class="card-header">
       <img src="demo/src/assets/images/hero-illustration.svg" width="60" height="60" alt="Moderation">
-      <h3>@aivue/moderation <a href="https://www.npmjs.com/package/@aivue/moderation"><img src="https://img.shields.io/npm/v/@aivue/moderation.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a></h3>
+      <h3>@aivue/moderation <a href="https://www.npmjs.com/package/@aivue/moderation"><img src="https://img.shields.io/npm/v/@aivue/moderation.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a></h3>
     </div>
     <div class="card-features">
       <ul>
@@ -1176,7 +1176,7 @@ const client = new AIClient({ provider: 'openai', apiKey: import.meta.env.VITE_O
   <div class="component-card">
     <div class="card-header">
       <img src="demo/src/assets/images/scene-form.svg" width="60" height="60" alt="Guided form">
-      <h3>@aivue/guided-form <a href="https://www.npmjs.com/package/@aivue/guided-form"><img src="https://img.shields.io/npm/v/@aivue/guided-form.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a></h3>
+      <h3>@aivue/guided-form <a href="https://www.npmjs.com/package/@aivue/guided-form"><img src="https://img.shields.io/npm/v/@aivue/guided-form.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a></h3>
     </div>
     <div class="card-features">
       <ul>
@@ -1200,7 +1200,7 @@ const client = new AIClient({ provider: 'openai', apiKey: import.meta.env.VITE_O
   <div class="component-card">
     <div class="card-header">
       <img src="demo/src/assets/images/hero-illustration.svg" width="60" height="60" alt="MCP">
-      <h3>@aivue/mcp-client <a href="https://www.npmjs.com/package/@aivue/mcp-client"><img src="https://img.shields.io/npm/v/@aivue/mcp-client.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a></h3>
+      <h3>@aivue/mcp-client <a href="https://www.npmjs.com/package/@aivue/mcp-client"><img src="https://img.shields.io/npm/v/@aivue/mcp-client.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a></h3>
     </div>
     <div class="card-features">
       <ul>
@@ -1224,7 +1224,7 @@ import { AiMcpClient } from '@aivue/mcp-client';
   <div class="component-card">
     <div class="card-header">
       <img src="demo/src/assets/images/scene-signal.svg" width="60" height="60" alt="Tabular intelligence">
-      <h3>@aivue/tabular-intelligence <a href="https://www.npmjs.com/package/@aivue/tabular-intelligence"><img src="https://img.shields.io/npm/v/@aivue/tabular-intelligence.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a></h3>
+      <h3>@aivue/tabular-intelligence <a href="https://www.npmjs.com/package/@aivue/tabular-intelligence"><img src="https://img.shields.io/npm/v/@aivue/tabular-intelligence.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a></h3>
     </div>
     <div class="card-features">
       <ul>
@@ -1248,7 +1248,7 @@ import { AiMcpClient } from '@aivue/mcp-client';
   <div class="component-card">
     <div class="card-header">
       <img src="demo/src/assets/images/hero-illustration.svg" width="60" height="60" alt="Memory">
-      <h3>@aivue/hierarchical-memory <a href="https://www.npmjs.com/package/@aivue/hierarchical-memory"><img src="https://img.shields.io/npm/v/@aivue/hierarchical-memory.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a></h3>
+      <h3>@aivue/hierarchical-memory <a href="https://www.npmjs.com/package/@aivue/hierarchical-memory"><img src="https://img.shields.io/npm/v/@aivue/hierarchical-memory.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a></h3>
     </div>
     <div class="card-features">
       <ul>
@@ -1271,7 +1271,7 @@ import { AiHierarchicalMemory } from '@aivue/hierarchical-memory';
   <div class="component-card">
     <div class="card-header">
       <img src="demo/src/assets/images/hero-illustration.svg" width="60" height="60" alt="Chat storage">
-      <h3>@aivue/chatbot-storage <a href="https://www.npmjs.com/package/@aivue/chatbot-storage"><img src="https://img.shields.io/npm/v/@aivue/chatbot-storage.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a></h3>
+      <h3>@aivue/chatbot-storage <a href="https://www.npmjs.com/package/@aivue/chatbot-storage"><img src="https://img.shields.io/npm/v/@aivue/chatbot-storage.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a></h3>
     </div>
     <div class="card-features">
       <ul>
@@ -1292,7 +1292,7 @@ npm install @aivue/chatbot-storage @aivue/chatbot
   <div class="component-card">
     <div class="card-header">
       <img src="demo/src/assets/images/scene-vision.svg" width="60" height="60" alt="360 generator">
-      <h3>@aivue/ai-360-generator <a href="https://www.npmjs.com/package/@aivue/ai-360-generator"><img src="https://img.shields.io/npm/v/@aivue/ai-360-generator.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a></h3>
+      <h3>@aivue/ai-360-generator <a href="https://www.npmjs.com/package/@aivue/ai-360-generator"><img src="https://img.shields.io/npm/v/@aivue/ai-360-generator.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a></h3>
     </div>
     <div class="card-features">
       <ul>
@@ -1315,7 +1315,7 @@ npm install @aivue/chatbot-storage @aivue/chatbot
   <div class="component-card">
     <div class="card-header">
       <img src="demo/src/assets/images/hero-illustration.svg" width="60" height="60" alt="Notify">
-      <h3>@aivue/smart-notify <a href="https://www.npmjs.com/package/@aivue/smart-notify"><img src="https://img.shields.io/npm/v/@aivue/smart-notify.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a></h3>
+      <h3>@aivue/smart-notify <a href="https://www.npmjs.com/package/@aivue/smart-notify"><img src="https://img.shields.io/npm/v/@aivue/smart-notify.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a></h3>
     </div>
     <div class="card-features">
       <ul>
@@ -1338,7 +1338,7 @@ npm install @aivue/chatbot-storage @aivue/chatbot
   <div class="component-card">
     <div class="card-header">
       <img src="demo/src/assets/images/hero-illustration.svg" width="60" height="60" alt="Voice">
-      <h3>@aivue/voice-actions <a href="https://www.npmjs.com/package/@aivue/voice-actions"><img src="https://img.shields.io/npm/v/@aivue/voice-actions.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a></h3>
+      <h3>@aivue/voice-actions <a href="https://www.npmjs.com/package/@aivue/voice-actions"><img src="https://img.shields.io/npm/v/@aivue/voice-actions.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a></h3>
     </div>
     <div class="card-features">
       <ul>
@@ -1361,7 +1361,7 @@ npm install @aivue/chatbot-storage @aivue/chatbot
   <div class="component-card">
     <div class="card-header">
       <img src="demo/src/assets/images/scene-chat.svg" width="60" height="60" alt="Streaming markdown">
-      <h3>@aivue/stream-markdown <a href="https://www.npmjs.com/package/@aivue/stream-markdown"><img src="https://img.shields.io/npm/v/@aivue/stream-markdown.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a></h3>
+      <h3>@aivue/stream-markdown <a href="https://www.npmjs.com/package/@aivue/stream-markdown"><img src="https://img.shields.io/npm/v/@aivue/stream-markdown.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a></h3>
     </div>
     <div class="card-features">
       <ul>
@@ -1385,7 +1385,7 @@ npm install @aivue/chatbot-storage @aivue/chatbot
   <div class="component-card">
     <div class="card-header">
       <img src="demo/src/assets/images/hero-illustration.svg" width="60" height="60" alt="CLI">
-      <h3>@aivue/cli <a href="https://www.npmjs.com/package/@aivue/cli"><img src="https://img.shields.io/npm/v/@aivue/cli.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a></h3>
+      <h3>@aivue/cli <a href="https://www.npmjs.com/package/@aivue/cli"><img src="https://img.shields.io/npm/v/@aivue/cli.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a></h3>
     </div>
     <div class="card-features">
       <ul>
@@ -1410,7 +1410,7 @@ npx @aivue/cli add nuxt
 <div class="component-card core-card">
   <div class="card-header">
     <img src="demo/src/assets/images/hero-illustration.svg" width="60" height="60" alt="Core">
-    <h3>@aivue/core <a href="https://www.npmjs.com/package/@aivue/core"><img src="https://img.shields.io/npm/v/@aivue/core.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a> <a href="https://www.npmjs.com/package/@aivue/core"><img src="https://img.shields.io/npm/d18m/%40aivue%2Fcore?color=34d399&labelColor=09090b" alt="NPM Downloads"></a></h3>
+    <h3>@aivue/core <a href="https://www.npmjs.com/package/@aivue/core"><img src="https://img.shields.io/npm/v/@aivue/core.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a> <a href="https://www.npmjs.com/package/@aivue/core"><img src="https://img.shields.io/npm/d18m/%40aivue%2Fcore?color=059669&labelColor=f4f4f5" alt="NPM Downloads"></a></h3>
   </div>
   <div class="card-description">
     <p>Our core package provides a unified interface for working with multiple AI providers, complete with an automatic fallback mechanism that ensures your components work even without API keys.</p>
@@ -1621,7 +1621,7 @@ Are you using @aivue in your project? [**Add your project here!**](https://githu
 <tr>
 <td align="center" width="25%">
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20Chat-5865F2?style=for-the-badge&logo=discord&logoColor=white&color=34d399&labelColor=09090b)](https://discord.gg/vue)
+[![Discord](https://img.shields.io/badge/Discord-Join%20Chat-5865F2?style=for-the-badge&logo=discord&logoColor=white&color=059669&labelColor=f4f4f5)](https://discord.gg/vue)
 
 **Discord**<br>
 Chat with the community
@@ -1629,7 +1629,7 @@ Chat with the community
 </td>
 <td align="center" width="25%">
 
-[![GitHub Discussions](https://img.shields.io/badge/GitHub-Discussions-181717?style=for-the-badge&logo=github&logoColor=white&color=34d399&labelColor=09090b)](https://github.com/reachbrt/VueAI/discussions)
+[![GitHub Discussions](https://img.shields.io/badge/GitHub-Discussions-181717?style=for-the-badge&logo=github&logoColor=white&color=059669&labelColor=f4f4f5)](https://github.com/reachbrt/VueAI/discussions)
 
 **Discussions**<br>
 Ask questions & share ideas
@@ -1637,7 +1637,7 @@ Ask questions & share ideas
 </td>
 <td align="center" width="25%">
 
-[![Twitter](https://img.shields.io/badge/Twitter-Follow-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white&color=34d399&labelColor=09090b)](https://twitter.com/intent/follow?screen_name=reachbrt)
+[![Twitter](https://img.shields.io/badge/Twitter-Follow-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white&color=059669&labelColor=f4f4f5)](https://twitter.com/intent/follow?screen_name=reachbrt)
 
 **Twitter**<br>
 Get latest updates
@@ -1645,7 +1645,7 @@ Get latest updates
 </td>
 <td align="center" width="25%">
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white&color=34d399&labelColor=09090b)](https://www.linkedin.com/in/bharatkumarsubramanian/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white&color=059669&labelColor=f4f4f5)](https://www.linkedin.com/in/bharatkumarsubramanian/)
 
 **LinkedIn**<br>
 Professional network
@@ -1678,7 +1678,7 @@ If you find @aivue useful, please consider supporting the project:
 ### ⭐ **Star on GitHub**
 Give us a star to show your support!
 
-[![GitHub Stars](https://img.shields.io/github/stars/reachbrt/VueAI?style=social&color=34d399&labelColor=09090b)](https://github.com/reachbrt/VueAI/stargazers)
+[![GitHub Stars](https://img.shields.io/github/stars/reachbrt/VueAI?style=social&color=059669&labelColor=f4f4f5)](https://github.com/reachbrt/VueAI/stargazers)
 
 </td>
 <td align="center" width="33%">
@@ -1686,7 +1686,7 @@ Give us a star to show your support!
 ### 💖 **Sponsor**
 Support ongoing development
 
-[![Sponsor](https://img.shields.io/badge/Sponsor-❤️-EA4AAA?style=for-the-badge&color=34d399&labelColor=09090b)](https://github.com/sponsors/reachbrt)
+[![Sponsor](https://img.shields.io/badge/Sponsor-❤️-EA4AAA?style=for-the-badge&color=059669&labelColor=f4f4f5)](https://github.com/sponsors/reachbrt)
 
 </td>
 <td align="center" width="33%">
@@ -1694,7 +1694,7 @@ Support ongoing development
 ### 🐦 **Share**
 Spread the word!
 
-[![Tweet](https://img.shields.io/twitter/url?style=social&url=https%3A%2F%2Fgithub.com%2Freachbrt%2Fvueai&color=34d399&labelColor=09090b)](https://twitter.com/intent/tweet?text=Check%20out%20@aivue%20-%2016%20AI-powered%20Vue.js%20components!&url=https://github.com/reachbrt/VueAI)
+[![Tweet](https://img.shields.io/twitter/url?style=social&url=https%3A%2F%2Fgithub.com%2Freachbrt%2Fvueai&color=059669&labelColor=f4f4f5)](https://twitter.com/intent/tweet?text=Check%20out%20@aivue%20-%2016%20AI-powered%20Vue.js%20components!&url=https://github.com/reachbrt/VueAI)
 
 </td>
 </tr>
@@ -1740,21 +1740,21 @@ Spread the word!
 <tr>
 <td align="center">
 
-![GitHub commit activity](https://img.shields.io/github/commit-activity/m/reachbrt/VueAI?style=for-the-badge&logo=github&color=34d399&labelColor=09090b)
+![GitHub commit activity](https://img.shields.io/github/commit-activity/m/reachbrt/VueAI?style=for-the-badge&logo=github&color=059669&labelColor=f4f4f5)
 
 **Commit Activity**
 
 </td>
 <td align="center">
 
-![GitHub last commit](https://img.shields.io/github/last-commit/reachbrt/VueAI?style=for-the-badge&logo=github&color=34d399&labelColor=09090b)
+![GitHub last commit](https://img.shields.io/github/last-commit/reachbrt/VueAI?style=for-the-badge&logo=github&color=059669&labelColor=f4f4f5)
 
 **Last Commit**
 
 </td>
 <td align="center">
 
-![GitHub contributors](https://img.shields.io/github/contributors/reachbrt/VueAI?style=for-the-badge&logo=github&color=34d399&labelColor=09090b)
+![GitHub contributors](https://img.shields.io/github/contributors/reachbrt/VueAI?style=for-the-badge&logo=github&color=059669&labelColor=f4f4f5)
 
 **Contributors**
 
@@ -1763,21 +1763,21 @@ Spread the word!
 <tr>
 <td align="center">
 
-![GitHub code size](https://img.shields.io/github/languages/code-size/reachbrt/VueAI?style=for-the-badge&logo=github&color=34d399&labelColor=09090b)
+![GitHub code size](https://img.shields.io/github/languages/code-size/reachbrt/VueAI?style=for-the-badge&logo=github&color=059669&labelColor=f4f4f5)
 
 **Code Size**
 
 </td>
 <td align="center">
 
-![GitHub repo size](https://img.shields.io/github/repo-size/reachbrt/VueAI?style=for-the-badge&logo=github&color=34d399&labelColor=09090b)
+![GitHub repo size](https://img.shields.io/github/repo-size/reachbrt/VueAI?style=for-the-badge&logo=github&color=059669&labelColor=f4f4f5)
 
 **Repo Size**
 
 </td>
 <td align="center">
 
-![GitHub language count](https://img.shields.io/github/languages/count/reachbrt/VueAI?style=for-the-badge&logo=github&color=34d399&labelColor=09090b)
+![GitHub language count](https://img.shields.io/github/languages/count/reachbrt/VueAI?style=for-the-badge&logo=github&color=059669&labelColor=f4f4f5)
 
 **Languages**
 
@@ -1795,7 +1795,7 @@ Spread the word!
 
 **MIT License** © 2025 [Bharatkumar Subramanian](https://github.com/reachbrt)
 
-[![License](https://img.shields.io/npm/l/@aivue/core.svg?style=for-the-badge&color=34d399)](https://github.com/reachbrt/VueAI/blob/main/LICENSE)
+[![License](https://img.shields.io/npm/l/@aivue/core.svg?style=for-the-badge&color=059669)](https://github.com/reachbrt/VueAI/blob/main/LICENSE)
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 

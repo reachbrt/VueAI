@@ -25,7 +25,7 @@
     <main id="top">
       <section class="hero">
         <div class="hero-copy">
-          <p class="eyebrow">Agent runtime for Vue</p>
+          <p class="kicker"><span>[ 000 ]</span> Agent runtime for Vue</p>
           <h1>
             <span>A component suite</span>
             <span>the agent can call,</span>
@@ -60,18 +60,24 @@
         </div>
       </section>
 
-      <section class="section steps" aria-label="How a run moves">
-        <article v-for="step in steps" :key="step.index" class="step">
-          <div class="badge"><Icon :name="step.icon" /></div>
-          <p>{{ step.index }}</p>
-          <h2>{{ step.title }}</h2>
-          <span>{{ step.text }}</span>
-        </article>
+      <section class="section" aria-label="How a run moves">
+        <p class="kicker"><span>[ 001 ]</span> How a run moves</p>
+        <div class="steps">
+          <article v-for="step in steps" :key="step.index" class="step">
+            <div class="badge"><Icon :name="step.icon" /></div>
+            <p>{{ step.index }}</p>
+            <h2>{{ step.title }}</h2>
+            <span>{{ step.text }}</span>
+          </article>
+        </div>
       </section>
 
       <section class="section scenes" aria-label="Product scenes">
         <div class="section-intro">
-          <h2>Scenes from the suite.</h2>
+          <div>
+            <p class="kicker"><span>[ 002 ]</span> Scenes</p>
+            <h2>Scenes from the suite.</h2>
+          </div>
           <p>The same components, drawn as the surfaces a person actually uses.</p>
         </div>
         <div class="scene-grid">
@@ -87,7 +93,10 @@
 
       <section id="architecture" class="section">
         <div class="section-intro">
-          <h2>One repo. <em>Every feature.</em></h2>
+          <div>
+            <p class="kicker"><span>[ 003 ]</span> Architecture</p>
+            <h2>One repo. <em>Every feature.</em></h2>
+          </div>
           <p>VueAI is a single GitHub repository. The agent sits on the page, the core client talks to the model, and each package is a feature you can use on its own.</p>
         </div>
         <img class="architecture" src="/architecture.svg" alt="Architecture of the VueAI suite: the page, the agent, the model client, and six feature groups." />
@@ -107,18 +116,24 @@
 
       <section id="spreadsheet" class="section">
         <div class="section-intro">
-          <h2>A sheet <em>you can ask.</em></h2>
+          <div>
+            <p class="kicker"><span>[ 004 ]</span> Spreadsheet</p>
+            <h2>A sheet <em>you can ask.</em></h2>
+          </div>
           <p>Edit cells, write an expression, switch the theme, and ask the sheet. Totals, sort, filter, and a short explanation land back on the same grid.</p>
         </div>
-        <AiSpreadsheet :model-value="sheetBook" :client="sheetClient" />
+        <AiSpreadsheet :model-value="sheetBook" :client="sheetClient" theme="light" />
       </section>
 
       <section id="gantt" class="section">
         <div class="section-intro">
-          <h2>A timeline <em>you can ask.</em></h2>
+          <div>
+            <p class="kicker"><span>[ 005 ]</span> Gantt</p>
+            <h2>A timeline <em>you can ask.</em></h2>
+          </div>
           <p>Expand the work, edit dates, drag or resize a bar, and ask the plan. Assignees, weekends, baseline, and the critical path stay on the same board.</p>
         </div>
-        <AiGantt :model-value="ganttPlan" :client="sheetClient" />
+        <AiGantt :model-value="ganttPlan" :client="sheetClient" theme="light" />
       </section>
 
       <section id="agent" class="section">
@@ -127,7 +142,10 @@
 
       <section id="controls" class="section">
         <div class="section-intro">
-          <h2>Controls, <em>each on its own.</em></h2>
+          <div>
+            <p class="kicker"><span>[ 007 ]</span> Controls</p>
+            <h2>Controls, <em>each on its own.</em></h2>
+          </div>
           <p>These are the pieces inside the agent panel. Place one in a page, or let the runtime compose them. The cards below are the exported components, not a mock.</p>
         </div>
         <div class="control-index">
@@ -143,7 +161,10 @@
 
       <section id="packages" class="section">
         <div class="section-intro">
-          <h2>Every package.</h2>
+          <div>
+            <p class="kicker"><span>[ 008 ]</span> Packages</p>
+            <h2>Every package.</h2>
+          </div>
           <p>{{ packages.length }} packages, from the runtime to the field the user is typing in. Open a card for the npm page and its README.</p>
         </div>
         <div class="package-grid">
@@ -172,6 +193,12 @@
         <a href="https://www.npmjs.com/package/@aivue/agent">npm</a>
       </span>
     </footer>
+
+    <nav class="dock" aria-label="Studio">
+      <a class="dock-mark" href="#top"><Icon name="orbit" /></a>
+      <p><span>[ 000 ]</span> VueAI</p>
+      <a class="dock-cta" href="#packages">Packages</a>
+    </nav>
   </div>
 </template>
 
@@ -237,7 +264,7 @@ const LibraryApp = defineAsyncComponent(() => import('../App.vue'));
 const library = ref(false);
 
 watch(library, (isLibrary) => {
-  document.body.style.background = isLibrary ? '' : '#000000';
-  document.body.style.color = isLibrary ? '' : '#ffffff';
+  document.body.style.background = isLibrary ? '' : '#ffffff';
+  document.body.style.color = isLibrary ? '' : '#09090b';
 }, { immediate: true });
 </script>

@@ -1,12 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="88" viewBox="0 0 1200 88" role="img" aria-label="VueAI">
-  <rect width="1200" height="88" fill="#000000"/>
-  <rect x="0.5" y="0.5" width="1199" height="87" fill="none" stroke="#27272a"/>
-  <rect width="6" height="88" fill="#34d399"/>
-  <g fill="none" stroke="#34d399" stroke-width="1.5" transform="translate(46,44)">
-    <circle r="2.4" fill="#34d399" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="96" viewBox="0 0 1200 96" role="img" aria-label="VueAI">
+  <defs>
+    <pattern id="bar-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#09090b" stroke-opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="96" fill="#ffffff"/>
+  <rect width="1200" height="96" fill="url(#bar-grid)"/>
+  <rect x="0.5" y="0.5" width="1199" height="95" fill="none" stroke="#e4e4e7"/>
+  <rect width="1200" height="6" fill="#09090b"/>
+  <rect y="6" width="1200" height="3" fill="#059669"/>
+  <g fill="none" stroke="#059669" stroke-width="1.5" transform="translate(46,54)">
+    <circle r="2.4" fill="#059669" stroke="none"/>
     <ellipse rx="13" ry="4.8" transform="rotate(-32)"/>
     <ellipse rx="13" ry="4.8" transform="rotate(58)"/>
   </g>
-  <text x="74" y="52" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="28">VueAI</text>
-  <text x="1148" y="52" fill="#a1a1aa" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="end">Agent runtime for Vue</text>
+  <text x="74" y="60" fill="#09090b" font-family="Georgia, 'Times New Roman', serif" font-size="28">VueAI</text>
+  <text x="1148" y="58" fill="#52525b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" letter-spacing="1.8" text-anchor="end">[ 000 ]  AGENT RUNTIME FOR VUE</text>
 </svg>
