@@ -132,6 +132,12 @@
   border: 1px solid var(--aivue-line, rgba(28, 29, 25, 0.1)) !important;
 }
 
+.aivue-composer__stop {
+  background: transparent !important;
+  color: var(--aivue-ink, #1c1d19) !important;
+  border: 1px solid var(--aivue-line, rgba(28, 29, 25, 0.1)) !important;
+}
+
 .aivue-sources,
 .aivue-plan,
 .aivue-suggestions,

@@ -1,6 +1,6 @@
 {
   "name": "@aivue/browser-llm",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "High-performance in-browser LLM inference for Vue.js using WebLLM and WebGPU",
   "main": "dist/index.js",
   "module": "dist/index.mjs",

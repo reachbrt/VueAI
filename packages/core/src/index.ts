@@ -50,6 +50,7 @@ export interface ChatOptions {
   frequencyPenalty?: number;
   presencePenalty?: number;
   stopSequences?: string[];
+  signal?: AbortSignal;
 }
 
 export interface StreamCallbacks {
@@ -137,7 +138,7 @@ export class AIClient {
 
     if (!this.apiKey && this.provider !== 'ollama') {
       console.warn(`No API key provided for ${this.provider}. Using fallback response.`);
-      return this.streamFallbackResponse(callbacks);
+      return this.streamFallbackResponse(callbacks, options);
     }
 
     try {
@@ -173,7 +174,7 @@ export class AIClient {
           await this.streamOllama(messages, callbacks, options);
           break;
         default:
-          await this.streamFallbackResponse(callbacks);
+          await this.streamFallbackResponse(callbacks, options);
       }
     } catch (error) {
       console.error(`Error streaming from ${this.provider} API:`, error);
@@ -188,6 +189,7 @@ export class AIClient {
 
     const response = await fetch(url, {
       method: 'POST',
+      signal: options?.signal,
       headers: this.openAiHeaders(),
       body: JSON.stringify(chatCompletionBody(model, messages, options, false))
     });
@@ -207,6 +209,7 @@ export class AIClient {
 
     const response = await fetch(url, {
       method: 'POST',
+      signal: options?.signal,
       headers: this.openAiHeaders(),
       body: JSON.stringify(chatCompletionBody(model, messages, options, true))
     });
@@ -271,6 +274,7 @@ export class AIClient {
   ): Promise<string> {
     const response = await fetch(url, {
       method: 'POST',
+      signal: options?.signal,
       headers: this.openAiHeaders(),
       body: JSON.stringify(chatCompletionBody(model, messages, options, false))
     });
@@ -293,6 +297,7 @@ export class AIClient {
   ): Promise<void> {
     const response = await fetch(url, {
       method: 'POST',
+      signal: options?.signal,
       headers: this.openAiHeaders(),
       body: JSON.stringify(chatCompletionBody(model, messages, options, true))
     });
@@ -349,6 +354,7 @@ export class AIClient {
     const model = this.model || defaultModel('claude');
     const response = await fetch(this.baseUrl || 'https://api.anthropic.com/v1/messages', {
       method: 'POST',
+      signal: options?.signal,
       headers: {
         'Content-Type': 'application/json',
         'x-api-key': this.apiKey || '',
@@ -370,6 +376,7 @@ export class AIClient {
     const model = this.model || defaultModel('claude');
     const response = await fetch(this.baseUrl || 'https://api.anthropic.com/v1/messages', {
       method: 'POST',
+      signal: options?.signal,
       headers: {
         'Content-Type': 'application/json',
         'x-api-key': this.apiKey || '',
@@ -391,6 +398,7 @@ export class AIClient {
     const model = this.model || defaultModel('gemini');
     const response = await fetch(this.geminiUrl(model, false), {
       method: 'POST',
+      signal: options?.signal,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(geminiBody(messages, options))
     });
@@ -408,6 +416,7 @@ export class AIClient {
     const model = this.model || defaultModel('gemini');
     const response = await fetch(this.geminiUrl(model, true), {
       method: 'POST',
+      signal: options?.signal,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(geminiBody(messages, options))
     });
@@ -485,6 +494,7 @@ export class AIClient {
     try {
       const response = await fetch(url, {
         method: 'POST',
+        signal: options?.signal,
         headers,
         body: JSON.stringify({
           model: model,
@@ -552,6 +562,7 @@ export class AIClient {
     try {
       const response = await fetch(url, {
         method: 'POST',
+        signal: options?.signal,
         headers,
         body: JSON.stringify({
           model: model,
@@ -624,11 +635,15 @@ export class AIClient {
     }
   }
 
-  private async streamFallbackResponse(callbacks: StreamCallbacks): Promise<void> {
+  private async streamFallbackResponse(callbacks: StreamCallbacks, options?: ChatOptions): Promise<void> {
     const response = "I'm an AI assistant powered by the @aivue library. To get real responses, please provide a valid API key for your chosen provider.";
 
     // Simulate streaming tokens
     for (const char of response) {
+      if (options?.signal?.aborted) {
+        callbacks.onError?.(new Error('Stopped'));
+        return;
+      }
       callbacks.onToken?.(char);
       // Simulate delay
       await new Promise(resolve => setTimeout(resolve, 30));

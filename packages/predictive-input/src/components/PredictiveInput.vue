@@ -50,6 +50,8 @@
         </slot>
       </div>
 
+      <button v-if="modelValue" type="button" class="ai-predictive-input__copy" @click="copyValue">Copy value</button>
+
       <div v-if="error" class="ai-predictive-input__error">
         <slot name="error" :error="error">
           <div class="ai-predictive-input__error-text">{{ error.message }}</div>
@@ -152,6 +154,11 @@ export default {
       selectedIndex.value = -1;
     };
 
+    const copyValue = async () => {
+      if (!props.modelValue) return;
+      await navigator.clipboard.writeText(props.modelValue);
+    };
+
     const selectPrediction = (prediction) => {
       emit('update:modelValue', prediction.text);
       emit('prediction-selected', prediction);
@@ -225,6 +232,7 @@ export default {
       selectedIndex,
       handleInput,
       selectPrediction,
+      copyValue,
       handleKeyDown,
       clearPredictions
     };

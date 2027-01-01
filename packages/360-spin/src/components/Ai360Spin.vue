@@ -47,6 +47,14 @@
     />
 
     <!-- Hover Hint (optional) -->
+    <button
+      v-if="isAnimating"
+      type="button"
+      class="ai-360-spin__pause"
+      @click.stop="stopAnimation"
+    >
+      Pause
+    </button>
     <div v-if="!isAnimating && !isLoading && showHint" class="ai-360-spin__hint">
       <svg class="ai-360-spin__hint-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
         <path d="M12 2L2 7l10 5 10-5-10-5z"/>

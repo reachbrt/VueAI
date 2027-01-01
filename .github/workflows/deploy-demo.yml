@@ -30,14 +30,7 @@ jobs:
       - name: Build local packages the demo imports
         run: |
           npm ci
-          npm run build --workspace @aivue/agent
-          npm run build --workspace @aivue/stream-markdown
-          npm run build --workspace @aivue/summarizer
-          npm run build --workspace @aivue/translate
-          npm run build --workspace @aivue/moderation
-          npm run build --workspace @aivue/writer
-          npm run build --workspace @aivue/spreadsheet
-          npm run build --workspace @aivue/gantt
+          npm run build:packages
 
       - name: Install and build demo
         working-directory: demo

@@ -42,6 +42,7 @@
         <span class="final-transcript">{{ transcript }}</span>
         <span v-if="interimTranscript" class="interim-transcript">{{ interimTranscript }}</span>
       </div>
+      <button v-if="transcript" type="button" class="copy-transcript" @click="copyTranscript">Copy transcript</button>
       <div v-if="confidence > 0" class="confidence-bar">
         <div class="confidence-fill" :style="{ width: `${confidence * 100}%` }"></div>
       </div>
@@ -338,6 +339,11 @@ function toggleListening() {
   } else {
     startListening();
   }
+}
+
+async function copyTranscript() {
+  if (!transcript.value) return;
+  await navigator.clipboard.writeText(transcript.value);
 }
 
 function startListening() {

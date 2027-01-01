@@ -42,6 +42,7 @@ PACKAGES=(
   mcp
   tabular-intelligence
   summarizer
+  scraper
   translate
   moderation
   writer
@@ -64,6 +65,11 @@ for dir in "${PACKAGES[@]}"; do
   name="$(node -p "require('$pkg_json').name")"
   version="$(node -p "require('$pkg_json').version")"
   echo ""
+  published="$(npm view "$name@$version" version 2>/dev/null || true)"
+  if [[ "$published" == "$version" ]]; then
+    echo "Skipping $name@$version (already on npm)"
+    continue
+  fi
   echo "Publishing $name@$version"
   (
     cd "$ROOT/packages/$dir"

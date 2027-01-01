@@ -32,6 +32,9 @@
           <button @click="exportData('csv')" class="action-btn" title="Export CSV">
             <span>📥</span>
           </button>
+          <button @click="exportData('json')" class="action-btn" title="Export JSON">
+            <span>{}</span>
+          </button>
         </div>
       </div>
     </div>

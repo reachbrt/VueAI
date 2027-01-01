@@ -97,6 +97,13 @@
           Reset
         </button>
         <button
+          type="button"
+          @click="copyJson"
+          class="btn btn-secondary"
+        >
+          Copy JSON
+        </button>
+        <button
           type="submit"
           class="btn btn-primary"
           :disabled="isSubmitting"
@@ -328,6 +335,10 @@ const handleReset = () => {
   });
   submitMessage.value = '';
   emit('reset');
+};
+
+const copyJson = async () => {
+  await navigator.clipboard.writeText(JSON.stringify({ ...formData }, null, 2));
 };
 
 // Watch for changes in extracted data

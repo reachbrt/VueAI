@@ -98,6 +98,9 @@
       >
         {{ canGoNext ? 'Next →' : 'Finish' }}
       </button>
+      <button type="button" class="guided-form-button-secondary" :disabled="currentValue == null" @click="copyAnswer">
+        Copy answer
+      </button>
     </div>
   </div>
 </template>
@@ -151,6 +154,11 @@ const handleChange = (value: any) => {
 
 const getHint = async (type: 'explain' | 'example' | 'rewrite') => {
   emit('getHint', type);
+};
+
+const copyAnswer = async () => {
+  if (currentValue.value == null) return;
+  await navigator.clipboard.writeText(String(currentValue.value));
 };
 
 const getInputComponent = (_fieldType?: string) => {

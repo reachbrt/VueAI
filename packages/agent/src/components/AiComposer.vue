@@ -7,7 +7,8 @@
       rows="2"
       @keydown.enter.exact.prevent="submit"
     />
-    <button type="submit" :disabled="disabled || !draft.trim()">{{ status === 'running' ? 'Running' : 'Send' }}</button>
+    <button v-if="status === 'running'" type="button" class="aivue-composer__stop" @click="$emit('stop')">Stop</button>
+    <button v-else type="submit" :disabled="disabled || !draft.trim()">Send</button>
   </form>
 </template>
 
@@ -24,6 +25,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   send: [text: string];
+  stop: [];
 }>();
 
 const draft = ref('');

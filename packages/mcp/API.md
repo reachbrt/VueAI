@@ -308,6 +308,7 @@ interface Props {
   connected: boolean;
   loading?: boolean;
   error?: Error | null;
+  execute?: (toolCall: { name: string; arguments: Record<string, any> }) => MCPToolResult | Promise<MCPToolResult>;
 }
 ```
 

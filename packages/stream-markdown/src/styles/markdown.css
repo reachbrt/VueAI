@@ -64,3 +64,21 @@
 .aivue-md__pending {
   opacity: 0.72;
 }
+
+.aivue-md__code {
+  position: relative;
+}
+
+.aivue-md__copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  border: 1px solid var(--aivue-line, rgba(28, 29, 25, 0.12));
+  border-radius: 8px;
+  background: var(--aivue-surface, #ffffff);
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  padding: 4px 8px;
+  cursor: pointer;
+}

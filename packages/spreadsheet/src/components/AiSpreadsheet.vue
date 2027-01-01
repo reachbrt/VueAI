@@ -22,6 +22,8 @@
       <button type="button" @click="deleteRow">Delete row</button>
       <button type="button" @click="sortActive">Sort</button>
       <button type="button" :class="{ on: sheet.freezeHeader }" @click="toggleFreeze">Freeze</button>
+      <input v-model="findQuery" class="aivue-sheet__find" type="search" placeholder="Find" aria-label="Find in sheet" @keydown.enter.prevent="findNext" />
+      <button type="button" :disabled="!findQuery.trim()" @click="findNext">Find next</button>
       <button type="button" :disabled="!filter" @click="clearFilter">Clear filter</button>
       <button type="button" @click="addSheet">New sheet</button>
       <button type="button" @click="themeMode = themeMode === 'dark' ? 'light' : 'dark'">{{ themeMode === 'dark' ? 'Light' : 'Dark' }}</button>
@@ -137,6 +139,7 @@ const filter = ref<{ column: number; contains: string } | null>(null);
 const highlights = reactive(new Set<string>());
 const history = ref<Workbook[]>([]);
 const themeMode = ref(props.theme);
+const findQuery = ref('');
 const prompts = ['Explain this sheet', 'Sum the amount', 'Name the paid customers', 'Sort by amount', 'Filter status overdue', 'Highlight amount above 1000', 'Add a margin column', 'Clear filter'];
 
 watch(() => props.theme, (value) => {
@@ -216,11 +219,31 @@ function selectedRefs() {
 
 function cellClass(col: number, row: number) {
   const ref = cellRef(col, row);
+  const needle = findQuery.value.trim().toLowerCase();
   return {
     active: ref === active.value,
     selected: selectedRefs().includes(ref),
-    mark: highlights.has(ref)
+    mark: highlights.has(ref),
+    found: Boolean(needle && displayValue(sheet.value, ref).toLowerCase().includes(needle))
   };
+}
+
+function findNext() {
+  const needle = findQuery.value.trim().toLowerCase();
+  if (!needle) return;
+  const start = parseRef(active.value);
+  const total = sheet.value.rows * sheet.value.cols;
+  const startIndex = start ? start.row * sheet.value.cols + start.col + 1 : 0;
+  for (let offset = 0; offset < total; offset += 1) {
+    const index = (startIndex + offset) % total;
+    const col = index % sheet.value.cols;
+    const row = Math.floor(index / sheet.value.cols);
+    if (displayValue(sheet.value, cellRef(col, row)).toLowerCase().includes(needle)) {
+      active.value = cellRef(col, row);
+      anchor.value = active.value;
+      return;
+    }
+  }
 }
 
 function cellStyle(col: number, row: number) {

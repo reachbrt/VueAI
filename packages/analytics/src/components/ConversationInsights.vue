@@ -5,6 +5,7 @@
         <span class="title-icon">💬</span>
         Conversation Analytics
       </h3>
+      <button type="button" class="insights-copy" @click="copyInsights">Copy summary</button>
     </div>
 
     <div class="insights-grid">
@@ -216,12 +217,22 @@ export default defineComponent({
       return 'Poor';
     };
 
+    const copyInsights = async () => {
+      const summary = [
+        `Conversations: ${props.analytics.totalConversations}`,
+        `Quality: ${getQualityTrend()}`,
+        `Sentiment: ${getMostCommonSentiment()}`
+      ].join('\n');
+      await navigator.clipboard.writeText(summary);
+    };
+
     return {
       maxTopicCount,
       getQualityPercentage,
       getQualityColor,
       getMostCommonSentiment,
-      getQualityTrend
+      getQualityTrend,
+      copyInsights
     };
   }
 });

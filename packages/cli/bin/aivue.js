@@ -14,14 +14,26 @@ const templates = {
     from: join(root, 'templates', 'aivue-agent.ts'),
     to: join('plugins', 'aivue-agent.ts'),
     install: '@aivue/agent'
+  },
+  chatbot: {
+    from: join(root, 'templates', 'ChatWindow.vue'),
+    to: join('src', 'components', 'aivue', 'ChatWindow.vue'),
+    install: '@aivue/chatbot @aivue/core'
+  },
+  scraper: {
+    from: join(root, 'templates', 'ScraperPanel.vue'),
+    to: join('src', 'components', 'aivue', 'ScraperPanel.vue'),
+    install: '@aivue/scraper'
   }
 };
 
 function help() {
-  console.log(`aivue add <agent|nuxt>
+  console.log(`aivue add <agent|nuxt|chatbot|scraper>
 
-  agent   Copy a page-copilot panel into src/components/aivue/AgentPanel.vue
-  nuxt    Copy a Nuxt plugin into plugins/aivue-agent.ts
+  agent    Copy a page-copilot panel into src/components/aivue/AgentPanel.vue
+  nuxt     Copy a Nuxt plugin into plugins/aivue-agent.ts
+  chatbot  Copy a chat window into src/components/aivue/ChatWindow.vue
+  scraper  Copy a site scraper into src/components/aivue/ScraperPanel.vue
 
 Options
   --force   Overwrite an existing file

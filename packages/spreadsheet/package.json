@@ -1,6 +1,6 @@
 {
   "name": "@aivue/spreadsheet",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Excel-like spreadsheet for Vue with formulas, formatting, CSV import and export, and an AI prompt that can sort, total, filter, and explain the sheet",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
@@ -55,7 +55,9 @@
     "vue": "^2.6.0 || ^3.0.0"
   },
   "peerDependenciesMeta": {
-    "@aivue/core": { "optional": true }
+    "@aivue/core": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.0.0",

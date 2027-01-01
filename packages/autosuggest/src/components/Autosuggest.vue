@@ -49,6 +49,8 @@
         </slot>
       </div>
 
+      <button v-if="modelValue" type="button" class="ai-autosuggest__copy" @click="copyValue">Copy value</button>
+
       <div v-if="error" class="ai-autosuggest__error">
         <slot name="error" :error="error">
           <div class="ai-autosuggest__error-text">{{ error.message }}</div>
@@ -150,6 +152,11 @@ export default {
       selectedIndex.value = -1;
     };
 
+    const copyValue = async () => {
+      if (!props.modelValue) return;
+      await navigator.clipboard.writeText(props.modelValue);
+    };
+
     const selectSuggestion = (suggestion) => {
       emit('update:modelValue', suggestion.text);
       emit('suggestion-selected', suggestion);
@@ -216,6 +223,7 @@ export default {
       selectedIndex,
       handleInput,
       selectSuggestion,
+      copyValue,
       clearSuggestions
     };
   }

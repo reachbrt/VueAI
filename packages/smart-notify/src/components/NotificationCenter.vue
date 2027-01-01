@@ -20,6 +20,8 @@
         </div>
 
         <!-- Attention State -->
+        <input v-model="notifyQuery" class="notify-search" type="search" placeholder="Search notifications" aria-label="Search notifications" />
+
         <div v-if="userAttention" class="attention-state" :class="`state-${userAttention.state}`">
           <span class="state-icon">{{ getStateIcon(userAttention.state) }}</span>
           <span class="state-text">{{ getStateText(userAttention.state) }}</span>
@@ -33,7 +35,7 @@
           <div v-if="criticalNotifications.length > 0" class="notify-section critical">
             <h4>🚨 Critical</h4>
             <notification-item
-              v-for="notif in criticalNotifications"
+              v-for="notif in criticalNotifications.filter(matchesQuery)"
               :key="notif.id"
               :notification="notif"
               @read="markAsRead"
@@ -120,6 +122,7 @@ defineEmits<{
 }>();
 
 const isOpen = ref(false);
+const notifyQuery = ref('');
 
 const {
   notifications,
@@ -139,11 +142,18 @@ const {
 
 const stats = computed(() => getStats());
 
+const matchesQuery = (notification: any) => {
+  const needle = notifyQuery.value.trim().toLowerCase();
+  if (!needle) return true;
+  return `${notification.title || ''} ${notification.message || ''}`.toLowerCase().includes(needle);
+};
+
 const regularNotifications = computed(() =>
   notifications.value.filter((n: any) =>
     n.priority !== 'critical' &&
     n.status === 'delivered' &&
-    !n.groupId
+    !n.groupId &&
+    matchesQuery(n)
   )
 );
 

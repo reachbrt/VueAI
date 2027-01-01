@@ -10,9 +10,10 @@
     />
     <AiComposer
       :placeholder="placeholder"
-      :disabled="disabled || status === 'running' || status === 'awaiting-approval'"
+      :disabled="disabled || status === 'awaiting-approval'"
       :status="status"
       @send="$emit('send', $event)"
+      @stop="$emit('stop')"
     />
   </section>
 </template>
@@ -35,6 +36,7 @@ defineProps<{
 
 defineEmits<{
   send: [text: string];
+  stop: [];
   approve: [id: string];
   reject: [id: string];
   suggest: [text: string];

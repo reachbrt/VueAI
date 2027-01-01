@@ -119,6 +119,15 @@
             </div>
           </div>
 
+          <div class="package-card scraper" @click="setActiveTab('scraper')">
+            <div class="package-icon">⌕</div>
+            <div class="package-details">
+              <h3>@aivue/scraper</h3>
+              <p>Crawl a site and return the detail</p>
+              <span class="package-version">v1.0.0</span>
+            </div>
+          </div>
+
           <div class="package-card image-caption" @click="setActiveTab('image-caption')">
             <div class="package-icon">🖼️</div>
             <div class="package-details">
@@ -771,6 +780,36 @@
         </div>
       </section>
 
+      <section v-if="activeTab === 'scraper'" class="component-section">
+        <div class="demo-container">
+          <div class="component-hero">
+            <div class="component-hero-content">
+              <h2 class="component-hero-title">Site scraper</h2>
+              <p class="component-hero-description">
+                Give a public URL, set depth and page limits, then scrape one page or crawl the site for structured detail.
+              </p>
+              <div class="component-hero-features">
+                <div class="hero-feature">
+                  <span class="hero-feature-icon">⌕</span>
+                  <span class="hero-feature-text">Deep crawl</span>
+                </div>
+                <div class="hero-feature">
+                  <span class="hero-feature-icon">{}</span>
+                  <span class="hero-feature-text">JSON and markdown</span>
+                </div>
+                <div class="hero-feature">
+                  <span class="hero-feature-icon">#</span>
+                  <span class="hero-feature-text">Path filters</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="component-demo">
+            <ScraperDemo />
+          </div>
+        </div>
+      </section>
+
       <section v-if="activeTab === 'voice-actions'" class="component-section">
         <div class="demo-container">
           <div class="component-hero">
@@ -999,6 +1038,9 @@
             <a href="https://www.npmjs.com/package/@aivue/gantt" target="_blank" class="footer-link">
               <span>📦</span> @aivue/gantt
             </a>
+            <a href="https://www.npmjs.com/package/@aivue/scraper" target="_blank" class="footer-link">
+              <span>📦</span> @aivue/scraper
+            </a>
             <a href="https://www.npmjs.com/package/@aivue/image-caption" target="_blank" class="footer-link">
               <span>📦</span> @aivue/image-caption
             </a>
@@ -1050,6 +1092,7 @@ import SmartFormDemo from './components/SmartFormDemo.vue';
 import SmartDataTableDemo from './components/SmartDataTableDemo.vue';
 import SpreadsheetDemo from './components/SpreadsheetDemo.vue';
 import GanttDemo from './components/GanttDemo.vue';
+import ScraperDemo from './components/ScraperDemo.vue';
 import VoiceActionsDemo from './components/VoiceActionsDemo.vue';
 import EmotionUIDemo from './components/EmotionUIDemo.vue';
 import DocIntelligenceDemo from './components/DocIntelligenceDemo.vue';
@@ -1082,6 +1125,7 @@ export default {
     SmartDataTableDemo,
     SpreadsheetDemo,
     GanttDemo,
+    ScraperDemo,
     VoiceActionsDemo,
     EmotionUIDemo,
     DocIntelligenceDemo,
@@ -1176,6 +1220,11 @@ export default {
           id: 'gantt',
           name: 'Gantt',
           icon: '▤'
+        },
+        {
+          id: 'scraper',
+          name: 'Scraper',
+          icon: '⌕'
         },
         {
           id: 'voice-actions',
@@ -1336,6 +1385,19 @@ export default {
             { icon: '↗', text: 'Dependencies' },
             { icon: '✨', text: 'Ask the plan' },
             { icon: '📤', text: 'CSV' }
+          ]
+        },
+        'scraper': {
+          name: '@aivue/scraper',
+          npmName: '@aivue/scraper',
+          version: '1.0.0',
+          description: 'Give a public site URL, set depth, page limit, selector, and path filters, then scrape or crawl structured detail, markdown, and JSON.',
+          github: 'https://github.com/reachbrt/VueAI/tree/main/packages/scraper',
+          features: [
+            { icon: '⌕', text: 'Same-origin crawl' },
+            { icon: '#', text: 'Depth and page limits' },
+            { icon: '{}', text: 'Markdown and JSON' },
+            { icon: '↗', text: 'Links, images, metadata' }
           ]
         },
         'smart-datatable': {
@@ -2013,6 +2075,7 @@ export default {
         'smart-datatable': 'Display and manage data with AI-powered sorting, filtering, search, and insights for data-heavy applications.',
         'spreadsheet': 'Edit a sheet, write expressions, switch the theme, and ask the grid to total, sort, filter, and explain the rows.',
         'gantt': 'Edit a project timeline, follow the dependencies, and ask the plan to explain, filter, or move the work.',
+        'scraper': 'Give a public URL and crawl the site for title, headings, links, images, markdown, and JSON.',
         'voice-actions': 'Control your application with voice commands using speech recognition, natural language processing, and AI-powered execution.',
         'emotion-ui': 'Create emotionally intelligent interfaces that adapt to user sentiment and provide empathetic responses.',
         'doc-intelligence': 'Upload PDFs/images and extract structured data from invoices, receipts, forms, and IDs with OCR and entity recognition.',

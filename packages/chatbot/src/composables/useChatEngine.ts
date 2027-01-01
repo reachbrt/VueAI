@@ -37,6 +37,15 @@ export interface Message {
   confidence?: number;
   processingTime?: number;
   modelUsed?: string;
+  status?: 'sending' | 'sent' | 'delivered' | 'read' | 'failed';
+  pinned?: boolean;
+  forwarded?: boolean;
+  authorName?: string;
+  replyTo?: {
+    id?: string;
+    role: string;
+    content: string;
+  };
 }
 
 // OPTIONAL: Advanced interfaces (only used if features are enabled)
@@ -186,10 +195,16 @@ export interface ChatEngineReturn {
   error: Ref<Error | null>;
 
   // Core methods
-  sendMessage: (content: string) => Promise<void>;
+  sendMessage: (content: string, extra?: Partial<Message>) => Promise<void>;
+  stopGeneration: () => void;
+  regenerateLast: () => Promise<void>;
+  exportMarkdown: () => string;
+  searchMessages: (query: string) => Message[];
   clearMessages: () => void;
   setMessages: (messages: Message[]) => void;
   addMessage: (message: Message) => void;
+  deleteMessage: (id: string) => void;
+  togglePin: (id: string) => void;
   resetError: () => void;
   updateConfig: (config: Partial<ChatOptions>) => void;
 
@@ -305,6 +320,7 @@ export function useChatEngine(options: ChatOptions): ChatEngineReturn {
   const messages = ref<Message[]>([]);
   const isLoading = ref<boolean>(false);
   const error = ref<Error | null>(null);
+  let abortController: AbortController | null = null;
 
   // Initialize messages with timestamps and IDs
   const initializeMessages = (msgs: Message[]): Message[] => {
@@ -383,7 +399,7 @@ export function useChatEngine(options: ChatOptions): ChatEngineReturn {
    * @param content - Message content
    * @returns Promise that resolves when the message is sent and response is received
    */
-  const sendMessage = async (content: string): Promise<void> => {
+  const sendMessage = async (content: string, extra: Partial<Message> = {}): Promise<void> => {
     if (!content.trim()) return;
 
     // Reset error state
@@ -395,11 +411,13 @@ export function useChatEngine(options: ChatOptions): ChatEngineReturn {
       content,
       id: uuidv4(),
       timestamp: new Date(),
+      status: 'sending',
       // OPTIONAL: Add enhanced metadata if features are enabled
       userId: options.user?.id,
       conversationId: currentConversationId || undefined,
       threadId: currentThreadId || undefined,
-      metadata: {}
+      metadata: {},
+      ...extra
     };
     messages.value.push(userMessage);
 
@@ -427,6 +445,8 @@ export function useChatEngine(options: ChatOptions): ChatEngineReturn {
     }
 
     // Start loading
+    abortController?.abort();
+    abortController = new AbortController();
     isLoading.value = true;
 
     try {
@@ -475,7 +495,12 @@ Do NOT provide any other information or try to be helpful with general knowledge
       const messagesToSend: CoreMessage[] = [
         { role: 'system', content: enhancedSystemPrompt },
         ...messages.value.filter(msg => msg.role === 'user' || msg.role === 'assistant')
-          .map(({ role, content }) => ({ role, content }))
+          .map((msg) => ({
+            role: msg.role,
+            content: msg.replyTo?.content
+              ? `Replying to ${msg.replyTo.role}: ${msg.replyTo.content}\n\n${msg.content}`
+              : msg.content
+          }))
       ];
 
       // Check if we're in demo mode
@@ -500,11 +525,17 @@ Do NOT provide any other information or try to be helpful with general knowledge
             id: uuidv4(),
             timestamp: new Date()
           };
+          assistantMessage.status = 'delivered';
+          userMessage.status = 'read';
           messages.value.push(assistantMessage);
 
           let streamedContent = '';
           const streamResponse = async () => {
             for (const char of demoResponse) {
+              if (abortController?.signal.aborted) {
+                isLoading.value = false;
+                return;
+              }
               await new Promise(resolve => setTimeout(resolve, 20));
               streamedContent += char;
               assistantMessage.content = streamedContent;
@@ -526,8 +557,10 @@ Do NOT provide any other information or try to be helpful with general knowledge
             role: 'assistant',
             content: demoResponse,
             id: uuidv4(),
-            timestamp: new Date()
+            timestamp: new Date(),
+            status: 'delivered'
           };
+          userMessage.status = 'read';
           messages.value.push(assistantMessage);
           isLoading.value = false;
           if (onResponseReceived) {
@@ -549,8 +582,10 @@ Do NOT provide any other information or try to be helpful with general knowledge
           role: 'assistant',
           content: '',
           id: uuidv4(),
-          timestamp: new Date()
+          timestamp: new Date(),
+          status: 'sending'
         };
+        userMessage.status = 'sent';
         messages.value.push(assistantMessage);
 
         const callbacks: StreamCallbacks = {
@@ -570,9 +605,14 @@ Do NOT provide any other information or try to be helpful with general knowledge
             isLoading.value = false;
             console.log('Stream completed');
 
+            const lastMessage = messages.value[messages.value.length - 1];
+            if (lastMessage && lastMessage.role === 'assistant') {
+              lastMessage.status = 'delivered';
+              userMessage.status = 'read';
+            }
+
             // Call onResponseReceived callback if provided
             if (onResponseReceived) {
-              const lastMessage = messages.value[messages.value.length - 1];
               if (lastMessage && lastMessage.role === 'assistant') {
                 onResponseReceived(lastMessage);
               }
@@ -585,6 +625,7 @@ Do NOT provide any other information or try to be helpful with general knowledge
           },
           onError: (err: Error) => {
             console.error('Stream error:', err);
+            userMessage.status = 'failed';
             error.value = err;
             isLoading.value = false;
             if (onError) onError(err);
@@ -601,6 +642,7 @@ Do NOT provide any other information or try to be helpful with general knowledge
               headers: {
                 'Content-Type': 'application/json',
               },
+              signal: abortController?.signal,
               body: JSON.stringify({
                 messages: messagesToSend,
                 model: options.model,
@@ -619,6 +661,11 @@ Do NOT provide any other information or try to be helpful with general knowledge
               callbacks.onStart?.();
 
               while (true) {
+                if (abortController?.signal.aborted) {
+                  await reader.cancel();
+                  isLoading.value = false;
+                  return;
+                }
                 const { done, value } = await reader.read();
                 if (done) break;
 
@@ -633,7 +680,7 @@ Do NOT provide any other information or try to be helpful with general knowledge
           }
         } else {
           // Use the client directly for streaming (multi-model not supported in streaming yet)
-          await client.chatStream(messagesToSend, callbacks);
+          await client.chatStream(messagesToSend, callbacks, { signal: abortController?.signal });
         }
       } else {
         // For non-streaming responses
@@ -648,6 +695,7 @@ Do NOT provide any other information or try to be helpful with general knowledge
               headers: {
                 'Content-Type': 'application/json',
               },
+              signal: abortController?.signal,
               body: JSON.stringify({
                 messages: messagesToSend,
                 model: options.model,
@@ -671,11 +719,11 @@ Do NOT provide any other information or try to be helpful with general knowledge
               response = await multiModelManager.sendMessage(userMessage);
             } catch (error) {
               console.warn('Multi-model manager failed, falling back to default client:', error);
-              response = await client.chat(messagesToSend);
+              response = await client.chat(messagesToSend, { signal: abortController?.signal });
             }
           } else {
             // Use the client directly
-            response = await client.chat(messagesToSend);
+            response = await client.chat(messagesToSend, { signal: abortController?.signal });
           }
         }
 
@@ -686,6 +734,7 @@ Do NOT provide any other information or try to be helpful with general knowledge
           content: response,
           id: uuidv4(),
           timestamp: new Date(),
+          status: 'delivered',
           // OPTIONAL: Add enhanced metadata if features are enabled
           userId: options.user?.id,
           conversationId: currentConversationId || undefined,
@@ -694,6 +743,7 @@ Do NOT provide any other information or try to be helpful with general knowledge
           modelUsed: options.model || 'default',
           metadata: {}
         };
+        userMessage.status = 'read';
         messages.value.push(assistantMessage);
 
         // OPTIONAL: Track analytics if enabled
@@ -730,10 +780,49 @@ Do NOT provide any other information or try to be helpful with general knowledge
         messages.value = [...systemMessages, ...recentMessages];
       }
     } catch (err: any) {
+      if (err?.name === 'AbortError' || abortController?.signal.aborted) {
+        isLoading.value = false;
+        return;
+      }
+      userMessage.status = 'failed';
       error.value = new Error(`Failed to send message: ${err.message}`);
       isLoading.value = false;
       if (onError) onError(error.value);
     }
+  };
+
+  const stopGeneration = (): void => {
+    abortController?.abort();
+    abortController = null;
+    isLoading.value = false;
+  };
+
+  const regenerateLast = async (): Promise<void> => {
+    const lastUser = [...messages.value].reverse().find((message) => message.role === 'user');
+    if (!lastUser || isLoading.value) return;
+    while (messages.value.length && messages.value[messages.value.length - 1].role === 'assistant') {
+      messages.value.pop();
+    }
+    if (messages.value[messages.value.length - 1]?.role === 'user') {
+      messages.value.pop();
+    }
+    await sendMessage(lastUser.content, {
+      replyTo: lastUser.replyTo,
+      forwarded: lastUser.forwarded
+    });
+  };
+
+  const exportMarkdown = (): string => {
+    return messages.value
+      .filter((message) => message.role !== 'system')
+      .map((message) => `### ${message.role}\n\n${message.content}`)
+      .join('\n\n');
+  };
+
+  const searchMessages = (query: string): Message[] => {
+    const needle = query.trim().toLowerCase();
+    if (!needle) return messages.value;
+    return messages.value.filter((message) => message.content.toLowerCase().includes(needle));
   };
 
   /**
@@ -751,6 +840,15 @@ Do NOT provide any other information or try to be helpful with general knowledge
    */
   const setMessages = (newMessages: Message[]): void => {
     messages.value = initializeMessages(newMessages);
+  };
+
+  const deleteMessage = (id: string): void => {
+    messages.value = messages.value.filter((message) => message.id !== id);
+  };
+
+  const togglePin = (id: string): void => {
+    const message = messages.value.find((item) => item.id === id);
+    if (message) message.pinned = !message.pinned;
   };
 
   /**
@@ -879,9 +977,15 @@ Do NOT provide any other information or try to be helpful with general knowledge
     isLoading,
     error,
     sendMessage,
+    stopGeneration,
+    regenerateLast,
+    exportMarkdown,
+    searchMessages,
     clearMessages,
     setMessages,
     addMessage,
+    deleteMessage,
+    togglePin,
     resetError,
     updateConfig,
 

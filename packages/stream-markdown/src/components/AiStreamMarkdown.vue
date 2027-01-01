@@ -4,7 +4,10 @@
       <h1 v-if="block.type === 'heading' && block.level === 1" v-html="renderInline(block.text)" />
       <h2 v-else-if="block.type === 'heading' && block.level === 2" v-html="renderInline(block.text)" />
       <h3 v-else-if="block.type === 'heading'" v-html="renderInline(block.text)" />
-      <pre v-else-if="block.type === 'code'" :class="{ 'aivue-md__pending': block.pending }"><code>{{ block.text }}</code></pre>
+      <div v-else-if="block.type === 'code'" class="aivue-md__code">
+        <button type="button" class="aivue-md__copy" @click="copyCode(block.text)">Copy</button>
+        <pre :class="{ 'aivue-md__pending': block.pending }"><code>{{ block.text }}</code></pre>
+      </div>
       <blockquote v-else-if="block.type === 'quote'" v-html="renderInline(block.text)" />
       <ul v-else-if="block.type === 'list' && !block.ordered">
         <li v-for="(item, itemIndex) in block.items" :key="itemIndex" v-html="renderInline(item)" />
@@ -27,4 +30,8 @@ const props = defineProps<{
 }>();
 
 const blocks = computed(() => parseMarkdown(props.source || ''));
+
+async function copyCode(text: string) {
+  await navigator.clipboard.writeText(text);
+}
 </script>

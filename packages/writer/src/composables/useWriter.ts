@@ -13,7 +13,7 @@ export interface UseWriterReturn {
   error: Ref<string | null>;
   action: Ref<WriterAction>;
   tone: Ref<WriterTone>;
-  run: (text: string, action?: WriterAction) => Promise<WriterResult>;
+  run: (text: string, action?: WriterAction, instruction?: string) => Promise<WriterResult>;
   clear: () => void;
 }
 
@@ -33,7 +33,7 @@ export function useWriter(options: UseWriterOptions): UseWriterReturn {
   const isLoading = ref(false);
   const error = ref<string | null>(null);
 
-  const run = async (text: string, nextAction?: WriterAction): Promise<WriterResult> => {
+  const run = async (text: string, nextAction?: WriterAction, instruction?: string): Promise<WriterResult> => {
     const input = text.trim();
     if (!input) throw new Error('Text is required');
     const chosen = nextAction || action.value;
@@ -44,8 +44,10 @@ export function useWriter(options: UseWriterOptions): UseWriterReturn {
 
     try {
       const toneLine = chosen === 'change-tone' ? `Tone: ${tone.value}.` : '';
+      const extra = instruction?.trim() ? `Follow this extra instruction: ${instruction.trim()}` : '';
       const prompt = `${ACTION_INSTRUCTIONS[chosen]}
 ${toneLine}
+${extra}
 Return ONLY JSON: {"text":"..."}
 
 Text:

@@ -39,6 +39,7 @@
         <option v-for="name in assignees" :key="name" :value="name">{{ name }}</option>
       </select>
       <span>{{ plan.name }}</span>
+      <button type="button" :disabled="!selected" @click="copyTask">Copy task</button>
     </div>
 
     <div class="aivue-gantt__board">
@@ -184,6 +185,12 @@ watch(() => props.modelValue, (value) => {
 watch(plan, () => emit('update:modelValue', clonePlan(plan)), { deep: true });
 
 const rows = computed(() => visibleTasks(plan, query.value, status.value, assignee.value));
+
+async function copyTask() {
+  const task = plan.tasks.find((item) => item.id === selected.value);
+  if (!task) return;
+  await navigator.clipboard.writeText(`${task.name} · ${task.start} → ${task.end}${task.assignee ? ` · ${task.assignee}` : ''}`);
+}
 const criticalSet = computed(() => criticalIds(plan));
 const assignees = computed(() => [...new Set(plan.tasks.map((task) => task.assignee).filter(Boolean))] as string[]);
 const unit = computed(() => (zoom.value === 'day' ? 28 : zoom.value === 'week' ? 16 : 8));

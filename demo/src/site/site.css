@@ -22,8 +22,10 @@
     linear-gradient(90deg, rgba(9, 9, 11, 0.045) 1px, transparent 1px),
     radial-gradient(circle at 12% 18%, rgba(5, 150, 105, 0.16) 0 1.4px, transparent 1.8px),
     radial-gradient(circle at 78% 8%, rgba(5, 150, 105, 0.18) 0 1.2px, transparent 1.6px),
-    radial-gradient(circle at 92% 42%, rgba(9, 9, 11, 0.12) 0 1.1px, transparent 1.5px);
-  background-size: 48px 48px, 48px 48px, 220px 220px, 280px 280px, 180px 180px;
+    radial-gradient(circle at 92% 42%, rgba(9, 9, 11, 0.12) 0 1.1px, transparent 1.5px),
+    radial-gradient(circle at 30% 70%, rgba(5, 150, 105, 0.08) 0 1px, transparent 1.4px),
+    repeating-linear-gradient(135deg, rgba(5, 150, 105, 0.035) 0 1px, transparent 1px 18px);
+  background-size: 48px 48px, 48px 48px, 220px 220px, 280px 280px, 180px 180px, 160px 160px, auto;
   color: var(--ink);
   font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
   font-weight: 400;
@@ -310,6 +312,177 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  pointer-events: none;
+}
+
+.control-cloud {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.control-cloud__callout {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.control-cloud__callout line {
+  stroke: #059669;
+  stroke-width: 1.4;
+}
+
+.control-dot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  gap: 0;
+  text-decoration: none;
+  color: var(--ink);
+  z-index: 2;
+}
+
+.control-dot__pip {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #059669;
+  box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.16);
+}
+
+.control-dot.is-active .control-dot__pip {
+  width: 12px;
+  height: 12px;
+  box-shadow: 0 0 0 6px rgba(5, 150, 105, 0.22);
+}
+
+.control-cloud__tip {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  width: min(240px, 58%);
+  transform: translate(-50%, -50%);
+  padding: 12px 14px;
+  border: 1px solid rgba(5, 150, 105, 0.28);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 16px 32px rgba(9, 9, 11, 0.08);
+  pointer-events: none;
+}
+
+.control-cloud__tip p,
+.control-cloud__tip strong,
+.control-cloud__tip span,
+.control-cloud__tip em {
+  display: block;
+}
+
+.control-cloud__tip p {
+  margin: 0 0 4px;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #059669;
+}
+
+.control-cloud__tip strong {
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.control-cloud__tip span,
+.control-cloud__tip em {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.control-cloud__tip em {
+  margin-top: 6px;
+  font-style: normal;
+  color: #047857;
+}
+
+.hero-hint {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.live-stage,
+.atlas-card {
+  scroll-margin-top: 88px;
+  scroll-margin-bottom: 96px;
+}
+
+.live-stage {
+  margin: 28px 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(5, 150, 105, 0.08), transparent 36%),
+    #ffffff;
+}
+
+.atlas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.atlas-card {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, #ffffff, #fafafa),
+    repeating-linear-gradient(90deg, rgba(5, 150, 105, 0.04) 0 1px, transparent 1px 16px);
+}
+
+.atlas-card strong,
+.atlas-card span,
+.atlas-card em,
+.atlas-extra {
+  display: block;
+}
+
+.atlas-card span,
+.atlas-card em,
+.atlas-extra {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.atlas-extra {
+  color: #047857;
+}
+
+.atlas-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.atlas-actions a {
+  font-size: 13px;
+  color: #047857;
+}
+
+.mcp-stage-result {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f4f4f5;
+  white-space: pre-wrap;
+  font-size: 13px;
 }
 
 .hero-float {
@@ -828,9 +1001,11 @@
   .steps,
   .control-index,
   .scene-grid,
-  .lanes {
+  .lanes,
+  .atlas-grid {
     grid-template-columns: 1fr;
   }
+  .control-cloud__tip { width: min(200px, 70%); }
   .control--wide { grid-column: auto; }
   .hero { min-height: auto; padding-top: 12px; }
   .hero-stage { height: 520px; }

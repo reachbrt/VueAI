@@ -5,6 +5,43 @@ export interface PackageCard {
   controls: string;
 }
 
+export function packageSlug(name: string): string {
+  return name.replace('@aivue/', '');
+}
+
+export const packageExtras: Record<string, string> = {
+  '@aivue/agent': 'Stop a running turn from the composer. The studio wires that stop to the live run.',
+  '@aivue/stream-markdown': 'Copy a fenced code block while the rest of the reply is still streaming.',
+  '@aivue/cli': 'Scaffold a chat window with aivue add chatbot, and a site scraper with aivue add scraper, beside the existing agent and Nuxt templates.',
+  '@aivue/core': 'Pass an AbortSignal into chat and chatStream so a stop button can cancel the provider request.',
+  '@aivue/chatbot': 'Stop, regenerate, search, scrape, suggestions, time breaks, typing, reply, pin, delete, and message status.',
+  '@aivue/chatbot-storage': 'A localStorage provider now keeps threads in the browser.',
+  '@aivue/browser-llm': 'Copy the last local reply without sending it again.',
+  '@aivue/mcp-client': 'Search tools by name, copy a result, and run a scrape or fetch tool from the studio.',
+  '@aivue/scraper': 'Give a site URL, set depth, page limit, selector, and path filters, then scrape or crawl the detail.',
+  '@aivue/writer': 'Add a custom instruction and undo the last accepted edit.',
+  '@aivue/summarizer': 'Download the summary as Markdown.',
+  '@aivue/translate': 'Download the translation as a text file.',
+  '@aivue/moderation': 'Export the scores and reasons as JSON.',
+  '@aivue/smart-datatable': 'Export the current rows as JSON as well as CSV.',
+  '@aivue/spreadsheet': 'Find a value and jump to the next matching cell.',
+  '@aivue/gantt': 'Copy the selected task with its dates and assignee.',
+  '@aivue/tabular-intelligence': 'Copy the answer from a table question.',
+  '@aivue/hierarchical-memory': 'Search the memory tree by title or summary.',
+  '@aivue/doc-intelligence': 'Copy the extracted fields as JSON.',
+  '@aivue/image-caption': 'Copy and share a caption, then export the caption history.',
+  '@aivue/guided-form': 'Copy the answer for the current question.',
+  '@aivue/smartform': 'Copy the current validation errors.',
+  '@aivue/autosuggest': 'Copy the current field value.',
+  '@aivue/predictive-input': 'Copy the current field value.',
+  '@aivue/voice-actions': 'Copy the spoken transcript.',
+  '@aivue/smart-notify': 'Search the notification list.',
+  '@aivue/emotion-ui': 'Copy the current field value from an emotion-aware input.',
+  '@aivue/analytics': 'Copy a short conversation summary.',
+  '@aivue/360-spin': 'Pause a spin that is already running.',
+  '@aivue/ai-360-generator': 'Copy the generated frame count.'
+};
+
 export const packages: PackageCard[] = [
   {
     name: '@aivue/agent',
@@ -53,6 +90,12 @@ export const packages: PackageCard[] = [
     group: 'Conversation',
     text: 'Connect the agent to Model Context Protocol tools and resources.',
     controls: 'AiMcpClient, useMcp'
+  },
+  {
+    name: '@aivue/scraper',
+    group: 'Data',
+    text: 'Give a site URL. The control crawls public pages and returns title, headings, links, images, markdown, and JSON.',
+    controls: 'AiScraper, useScraper, crawlSite, scrapeUrl'
   },
   {
     name: '@aivue/writer',
@@ -191,12 +234,14 @@ export const packageIcons: Record<string, string> = {
   '@aivue/chatbot-storage': 'database',
   '@aivue/browser-llm': 'cpu',
   '@aivue/mcp-client': 'nodes',
+  '@aivue/scraper': 'doc',
   '@aivue/writer': 'pen',
   '@aivue/summarizer': 'list',
   '@aivue/translate': 'translate',
   '@aivue/moderation': 'shield',
   '@aivue/smart-datatable': 'table',
   '@aivue/spreadsheet': 'table',
+  '@aivue/gantt': 'table',
   '@aivue/tabular-intelligence': 'chart',
   '@aivue/hierarchical-memory': 'tree',
   '@aivue/doc-intelligence': 'doc',

@@ -168,6 +168,7 @@
             </span>
             <span v-else>{{ submitText }}</span>
           </button>
+          <button type="button" class="ai-smartform__submit" @click="copyErrors">Copy errors</button>
         </slot>
       </div>
     </slot>
@@ -308,6 +309,14 @@ export default {
       }
     };
     
+    const copyErrors = async () => {
+      const text = Object.entries(errors)
+        .filter(([, message]) => message)
+        .map(([field, message]) => `${field}: ${message}`)
+        .join('\n');
+      await navigator.clipboard.writeText(text || 'No errors');
+    };
+
     const handleSubmit = async () => {
       formError.value = null;
       
@@ -336,7 +345,8 @@ export default {
       handleFieldChange,
       handleFieldBlur,
       fixWithAI,
-      handleSubmit
+      handleSubmit,
+      copyErrors
     };
   }
 };

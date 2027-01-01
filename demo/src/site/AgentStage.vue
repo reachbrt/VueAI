@@ -22,6 +22,7 @@
           placeholder="Ask about this page"
           @send="ask"
           @suggest="ask"
+          @stop="stop"
           @approve="onApprove"
           @reject="onReject"
         />
@@ -83,7 +84,7 @@ const invoices = ref<Invoice[]>([
 
 const filter = ref('all');
 const artifact = ref('');
-const { messages, status, sharedState, addUserMessage, play, registerTool, resolveApproval, reset } = useAgent();
+const { messages, status, sharedState, addUserMessage, play, registerTool, resolveApproval, reset, stop } = useAgent();
 
 const InvoiceChip = defineComponent({
   name: 'InvoiceChip',

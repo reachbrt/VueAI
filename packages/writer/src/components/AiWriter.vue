@@ -9,6 +9,11 @@
       @input="onInput"
     />
 
+    <label class="aivue-writer__instruction">
+      Custom instruction
+      <input v-model="instruction" type="text" placeholder="Optional: make it shorter, friendlier, or in a list" />
+    </label>
+
     <div class="aivue-writer__bar">
       <button
         v-for="item in actions"
@@ -41,12 +46,14 @@
       <div class="aivue-writer__bar">
         <button type="button" class="aivue-writer__btn" @click="accept">Use this</button>
         <button type="button" class="aivue-writer__btn aivue-writer__btn--ghost" @click="copy">Copy</button>
+        <button type="button" class="aivue-writer__btn aivue-writer__btn--ghost" :disabled="!previous" @click="undo">Undo</button>
       </div>
     </div>
   </div>
 </template>
 
 <script>
+import { ref } from 'vue';
 import { useWriter } from '../composables/useWriter';
 
 const ACTIONS = [
@@ -70,6 +77,8 @@ export default {
   emits: ['update:modelValue', 'result', 'error'],
   setup(props, { emit }) {
     const { result, isLoading, error, tone, run, clear } = useWriter({ client: props.client });
+    const instruction = ref('');
+    const previous = ref('');
 
     const onInput = (e) => {
       emit('update:modelValue', e.target.value);
@@ -80,7 +89,8 @@ export default {
     };
     const runAction = async (id) => {
       try {
-        const out = await run(props.modelValue, id);
+        previous.value = props.modelValue;
+        const out = await run(props.modelValue, id, instruction.value);
         emit('result', out);
       } catch (err) {
         emit('error', err);
@@ -88,7 +98,14 @@ export default {
     };
     const accept = () => {
       if (!result.value) return;
+      previous.value = props.modelValue;
       emit('update:modelValue', result.value.text);
+      clear();
+    };
+    const undo = () => {
+      if (!previous.value) return;
+      emit('update:modelValue', previous.value);
+      previous.value = '';
       clear();
     };
     const copy = async () => {
@@ -96,7 +113,7 @@ export default {
       await navigator.clipboard.writeText(result.value.text);
     };
 
-    return { actions: ACTIONS, result, isLoading, error, tone, onInput, onTone, runAction, accept, copy };
+    return { actions: ACTIONS, result, isLoading, error, tone, instruction, previous, onInput, onTone, runAction, accept, copy, undo };
   }
 };
 </script>
@@ -150,6 +167,8 @@ export default {
 .aivue-writer__btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .aivue-writer__btn--ghost { background: transparent; color: var(--aw-ink); }
 .aivue-writer__tone { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.8rem; color: var(--aw-muted); min-width: 140px; }
+.aivue-writer__instruction { display: flex; flex-direction: column; gap: 0.25rem; margin-top: 0.75rem; font-size: 0.8rem; color: var(--aw-muted); }
+.aivue-writer__instruction input { width: 100%; border: 1px solid var(--aw-border); border-radius: 8px; padding: 0.5rem 0.75rem; background: var(--aw-soft); color: var(--aw-ink); }
 .aivue-writer__error { color: #b42318; }
 .aivue-writer__status, .aivue-writer__meta { color: var(--aw-muted); font-size: 0.85rem; }
 .aivue-writer__output { margin-top: 0.75rem; }

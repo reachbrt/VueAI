@@ -125,6 +125,13 @@ const apiKey = import.meta.env.VITE_OPENAI_API_KEY;
 - **🔧 Fully Typed**: Complete TypeScript support with comprehensive type definitions
 - **🔌 Vue Plugin**: Easy global registration of components with Vue plugin
 - **🚀 Composition API**: First-class support for Vue 3 Composition API
+- **💡 Suggestions**: Quick-reply chips above the composer
+- **🗓️ Time breaks**: Today, Yesterday, and date separators between messages
+- **⌨️ Typing indicator**: Animated dots while the assistant is writing
+- **↩️ Message actions**: Copy, reply, pin, forward, and delete
+- **📌 Message status**: Sending, sent, delivered, read, or failed
+- **📥 Load earlier**: Older messages load on demand in a long thread
+- **👋 Empty state**: A welcome panel before the first message
 
 ### 🚀 **Enhanced Features (v2.0+)**
 

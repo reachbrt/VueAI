@@ -14,6 +14,14 @@
         <button 
           v-if="messages.length > 0" 
           class="btn-clear" 
+          @click="copyLast"
+          :disabled="isLoading"
+        >
+          Copy last
+        </button>
+        <button 
+          v-if="messages.length > 0" 
+          class="btn-clear" 
           @click="handleClear"
           :disabled="isLoading"
         >
@@ -154,6 +162,12 @@ const handleSend = async () => {
 
 const handleClear = () => {
   emit('clear');
+};
+
+const copyLast = async () => {
+  const last = [...displayMessages.value].reverse().find((message) => message.role === 'assistant');
+  if (!last) return;
+  await navigator.clipboard.writeText(last.content);
 };
 
 const scrollToBottom = () => {

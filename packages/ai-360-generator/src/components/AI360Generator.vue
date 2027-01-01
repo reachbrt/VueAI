@@ -105,6 +105,9 @@
         <button @click="reset" class="action-button">
           🔄 Generate Another
         </button>
+        <button @click="copyFrameCount" class="action-button">
+          Copy frame count
+        </button>
       </div>
     </div>
 
@@ -247,6 +250,10 @@ function reset() {
 
 async function downloadAllFrames() {
   await downloadFrames('ai-360-frames');
+}
+
+async function copyFrameCount() {
+  await navigator.clipboard.writeText(String(frames.value.length));
 }
 
 function previewIn360Viewer() {

@@ -21,6 +21,7 @@
       >
         Rewrite safer
       </button>
+      <button type="button" class="aivue-moderation__btn aivue-moderation__btn--ghost" :disabled="!result" @click="exportResult">Export</button>
       <button type="button" class="aivue-moderation__btn aivue-moderation__btn--ghost" @click="clearAll">Clear</button>
     </div>
 
@@ -100,6 +101,17 @@ export default {
       emit('update:modelValue', '');
     };
 
+    const exportResult = () => {
+      if (!result.value) return;
+      const blob = new Blob([JSON.stringify(result.value, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'moderation.json';
+      link.click();
+      URL.revokeObjectURL(url);
+    };
+
     return {
       result,
       isLoading,
@@ -109,6 +121,7 @@ export default {
       onInput,
       run,
       rewrite,
+      exportResult,
       clearAll
     };
   }

@@ -19,6 +19,7 @@
       <button @click="expandAll" class="btn btn-sm">Expand All</button>
       <button @click="collapseAll" class="btn btn-sm">Collapse All</button>
       <button @click="$emit('refresh')" class="btn btn-sm">Refresh</button>
+      <input v-model="query" class="btn btn-sm" type="search" placeholder="Search memory" aria-label="Search memory" />
     </div>
 
     <div class="tree-container">
@@ -58,6 +59,7 @@ const emit = defineEmits<{
 }>();
 
 const expandedNodes = ref<Set<string>>(new Set());
+const query = ref('');
 
 // Create nodes map for quick lookup
 const nodesMap = computed(() => {
@@ -70,6 +72,12 @@ const nodesMap = computed(() => {
 
 // Find root node
 const rootNode = computed(() => {
+  const needle = query.value.trim().toLowerCase();
+  if (needle) {
+    return props.nodes.find((node) =>
+      `${node.metadata?.title || ''} ${node.summary || ''} ${node.id}`.toLowerCase().includes(needle)
+    ) || props.nodes.find((node) => !node.parent);
+  }
   return props.nodes.find((node) => !node.parent);
 });
 

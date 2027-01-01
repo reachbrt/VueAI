@@ -35,6 +35,9 @@
       <button type="button" class="aivue-summarizer__btn aivue-summarizer__btn--ghost" :disabled="!result" @click="copy">
         Copy
       </button>
+      <button type="button" class="aivue-summarizer__btn aivue-summarizer__btn--ghost" :disabled="!result" @click="download">
+        Download
+      </button>
       <button type="button" class="aivue-summarizer__btn aivue-summarizer__btn--ghost" @click="clearAll">
         Clear
       </button>
@@ -116,6 +119,17 @@ export default {
       await navigator.clipboard.writeText(result.value.summary);
     };
 
+    const download = () => {
+      if (!result.value) return;
+      const blob = new Blob([result.value.summary], { type: 'text/markdown' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'summary.md';
+      link.click();
+      URL.revokeObjectURL(url);
+    };
+
     const clearAll = () => {
       clear();
       emit('update:modelValue', '');
@@ -132,6 +146,7 @@ export default {
       onStyle,
       run,
       copy,
+      download,
       clearAll
     };
   }

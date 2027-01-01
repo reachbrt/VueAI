@@ -33,6 +33,7 @@
     <div v-if="showHelp && helpText" class="help-text">
       {{ adaptiveHelpText }}
     </div>
+    <button v-if="localValue" type="button" class="copy-emotion-value" @click="copyValue">Copy</button>
   </div>
 </template>
 
@@ -80,6 +81,11 @@ const emotionStore = useEmotionStore();
 
 const currentEmotion = computed(() => emotionStore.currentEmotion.value.primary);
 const showHelp = ref(false);
+
+async function copyValue() {
+  if (!localValue.value) return;
+  await navigator.clipboard.writeText(localValue.value);
+}
 
 // Adaptive placeholder based on emotion
 const adaptivePlaceholder = computed(() => {

@@ -4,6 +4,7 @@
     :status="status"
     placeholder="Ask this page to filter, draft, or approve"
     @send="onSend"
+    @stop="stop"
     @approve="resolveApproval($event, 'approved')"
     @reject="resolveApproval($event, 'rejected')"
   />
@@ -12,7 +13,7 @@
 <script setup>
 import { AiAgent, useAgent } from '@aivue/agent';
 
-const { messages, status, addUserMessage, play, resolveApproval, registerTool } = useAgent();
+const { messages, status, addUserMessage, play, resolveApproval, registerTool, stop } = useAgent();
 
 registerTool('echo', (args) => args);
 

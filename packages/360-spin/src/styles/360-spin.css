@@ -1,5 +1,18 @@
 /* AI 360 Spin - Global Styles */
 
+.ai-360-spin__pause {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  border: 0;
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: rgba(9, 9, 11, 0.72);
+  color: #ffffff;
+  cursor: pointer;
+}
+
 .ai-360-spin {
   position: relative;
   display: inline-block;

@@ -7,7 +7,7 @@
 <div align="center">
 
   <p>
-    <strong>29 production-ready AI components for Vue · Agent runtime · Vue 2 and Vue 3</strong>
+    <strong>30 production-ready AI components for Vue · Agent runtime · Vue 2 and Vue 3</strong>
   </p>
 
   <p>
@@ -49,7 +49,7 @@
 
 ## The suite
 
-One GitHub repository. Twenty-nine packages. The agent runs on the page, `@aivue/core` calls the model, and every other package is a feature you can place on its own.
+One GitHub repository. Thirty packages. The agent runs on the page, `@aivue/core` calls the model, and every other package is a feature you can place on its own.
 
 <p align="center">
   <a href="https://aivue.netlify.app/#architecture">
@@ -112,6 +112,60 @@ Streaming, tools, approvals, and your own Vue components, on the page the person
 | Stay on the device | `@aivue/browser-llm` runs a model in WebGPU. No key leaves the page. |
 | Write in place | Rewrite, shorten, translate, summarize, or score a draft before it is published. |
 | Connect tools | `@aivue/mcp-client` talks to Model Context Protocol servers you already run. |
+| Stop a turn | Chat and the agent composer can cancel a stream that is still writing. |
+| Read a page | The chat window can scrape a URL, the MCP host can run a scrape or fetch tool, and `@aivue/scraper` can crawl a site with depth, page, and path parameters. |
+| Jump from the cloud | Each dot on the studio cloud opens that control further down the page. |
+| Read a control on the cloud | Hover a dot, or wait for the tour, and a callout names the control with a short description. |
+
+## Studio map
+
+The live studio at [aivue.netlify.app](https://aivue.netlify.app) is the fastest way to try the suite.
+
+1. Open the studio and look at the cloud on the right of the hero.
+2. Hover a dot, or wait for the tour. A line rises to a tooltip with the control name and a short description.
+3. Click a dot. The page moves to that control in the suite atlas.
+4. Use the Chat, MCP, and Scrape sections to stop a reply, scrape a page, crawl a site, or run a tool.
+5. Open Spreadsheet, Gantt, and Agent for the live page-copilot flow.
+6. Switch to Library when you want the original component playground.
+
+Each control card lists the package, the exported pieces, and the extra that is useful on a current page: cancel, search, copy, download, scrape, or MCP tool discovery.
+
+The studio background uses a light grid, emerald dots, and a diagonal hatch so the cloud and the control cards stay easy to scan on a long page.
+
+## Recent control extras
+
+| Control | Extra |
+| --- | --- |
+| Chatbot | Stop, regenerate, thread search, Markdown export, page scrape, suggestions, time breaks, typing, reply, pin, delete, status |
+| Scraper | Crawl a site with depth, page limit, selector, path filters, markdown, and JSON |
+| Agent composer | Stop a running turn |
+| Core client | `AbortSignal` on `chat` and `chatStream` |
+| MCP | Tool search, copy result, scrape and fetch tools in the studio |
+| Stream Markdown | Copy a code fence |
+| Writer | Custom instruction and undo |
+| Spreadsheet | Find next matching cell |
+| Chat storage | Browser `localStorage` provider |
+| CLI | `aivue add chatbot` |
+| Summarizer | Download the summary as Markdown |
+| Translate | Download the translation as text |
+| Moderation | Export scores and reasons as JSON |
+| Smart datatable | Export the current rows as JSON |
+| Gantt | Copy the selected task |
+| Tabular intelligence | Copy the table answer |
+| Hierarchical memory | Search the memory tree |
+| Document intelligence | Copy extracted fields as JSON |
+| Image caption | Copy, share, and export caption history |
+| Guided form | Copy the current answer |
+| Smart form | Copy validation errors |
+| Autosuggest | Copy the current value |
+| Predictive input | Copy the current value |
+| Voice actions | Copy the spoken transcript |
+| Smart notify | Search the notification list |
+| Emotion UI | Copy the current field value |
+| Analytics | Copy a short conversation summary |
+| Browser LLM | Copy the last local reply |
+| 360 spin | Pause a running spin |
+| AI 360 generator | Copy the generated frame count |
 
 ## 🌟 Why Choose @aivue?
 
@@ -166,7 +220,7 @@ Regular updates, bug fixes, and new features. Community-driven with responsive m
 
 | Metric | Value |
 |--------|-------|
-| 📦 **Total Packages** | 29 packages |
+| 📦 **Total Packages** | 30 packages |
 | 🚀 **npm organization** | [@aivue](https://www.npmjs.com/org/aivue) |
 | ⭐ **GitHub Stars** | ![GitHub Stars](https://img.shields.io/github/stars/reachbrt/VueAI?style=social&color=059669&labelColor=f4f4f5) |
 | 🍴 **Forks** | ![GitHub Forks](https://img.shields.io/github/forks/reachbrt/VueAI?style=social&color=059669&labelColor=f4f4f5) |
@@ -235,9 +289,10 @@ npm install @aivue/chatbot-storage
 npm install @aivue/tabular-intelligence
 npm install @aivue/hierarchical-memory
 npm install @aivue/ai-360-generator
+npm install @aivue/scraper
 
 # Or install the suite
-npm install @aivue/core @aivue/agent @aivue/stream-markdown @aivue/chatbot @aivue/chatbot-storage @aivue/browser-llm @aivue/mcp-client @aivue/writer @aivue/summarizer @aivue/translate @aivue/moderation @aivue/smart-datatable @aivue/spreadsheet @aivue/gantt @aivue/tabular-intelligence @aivue/hierarchical-memory @aivue/doc-intelligence @aivue/image-caption @aivue/guided-form @aivue/smartform @aivue/autosuggest @aivue/predictive-input @aivue/voice-actions @aivue/smart-notify @aivue/emotion-ui @aivue/analytics @aivue/360-spin @aivue/ai-360-generator
+npm install @aivue/core @aivue/agent @aivue/stream-markdown @aivue/chatbot @aivue/chatbot-storage @aivue/browser-llm @aivue/mcp-client @aivue/scraper @aivue/writer @aivue/summarizer @aivue/translate @aivue/moderation @aivue/smart-datatable @aivue/spreadsheet @aivue/gantt @aivue/tabular-intelligence @aivue/hierarchical-memory @aivue/doc-intelligence @aivue/image-caption @aivue/guided-form @aivue/smartform @aivue/autosuggest @aivue/predictive-input @aivue/voice-actions @aivue/smart-notify @aivue/emotion-ui @aivue/analytics @aivue/360-spin @aivue/ai-360-generator
 ```
 
 </td>
@@ -331,6 +386,7 @@ vueai/
 │   ├── chatbot-storage/   # @aivue/chatbot-storage
 │   ├── tabular-intelligence/ # @aivue/tabular-intelligence
 │   ├── hierarchical-memory/  # @aivue/hierarchical-memory
+│   ├── scraper/           # @aivue/scraper
 │   └── ai-360-generator/  # @aivue/ai-360-generator
 ├── demo/                  # Live demo application
 └── package.json           # Root package.json with workspace configuration
@@ -399,6 +455,11 @@ async function onSend(text) {
         <li>✅ Streaming responses with Markdown support</li>
         <li>✅ File upload, PDF parsing, history tracking</li>
         <li>✅ "Fix with AI" feature for automatic corrections</li>
+        <li>✅ Stop a stream, regenerate the last reply, search the thread, and export Markdown</li>
+        <li>✅ Scrape a page URL into the conversation as context</li>
+        <li>✅ When a page is a client-rendered app, keep the title and description so the scrape still has usable text</li>
+        <li>✅ Quick-reply suggestions, time breaks, typing indicator, and empty-chat welcome</li>
+        <li>✅ Message status, reply, pin, forward, delete, and load earlier messages</li>
       </ul>
     </div>
     <div class="card-code">
@@ -1207,6 +1268,8 @@ const client = new AIClient({ provider: 'openai', apiKey: import.meta.env.VITE_O
         <li>✅ Connect the page to Model Context Protocol servers</li>
         <li>✅ Tools and resources over the standard client flow</li>
         <li>✅ Use the tools from the agent or from your own UI</li>
+        <li>✅ Search tools by name and copy a tool result</li>
+        <li>✅ Run scrape and fetch tools from the studio host</li>
       </ul>
     </div>
     <div class="card-code">
@@ -1283,6 +1346,30 @@ import { AiHierarchicalMemory } from '@aivue/hierarchical-memory';
 
 ```bash
 npm install @aivue/chatbot-storage @aivue/chatbot
+```
+
+    </div>
+  </div>
+
+
+  <div class="component-card">
+    <div class="card-header">
+      <img src="demo/src/assets/images/hero-illustration.svg" width="60" height="60" alt="Scraper">
+      <h3>@aivue/scraper <a href="https://www.npmjs.com/package/@aivue/scraper"><img src="https://img.shields.io/npm/v/@aivue/scraper.svg?style=flat-square&color=059669&labelColor=f4f4f5" alt="npm version"></a></h3>
+    </div>
+    <div class="card-features">
+      <ul>
+        <li>✅ Give a public URL and scrape one page or crawl the site</li>
+        <li>✅ Depth, page limit, selector, include and exclude paths</li>
+        <li>✅ Title, headings, links, images, metadata, markdown, and JSON</li>
+      </ul>
+    </div>
+    <div class="card-code">
+
+```vue
+<template>
+  <AiScraper url="https://example.com" :max-depth="1" :max-pages="5" />
+</template>
 ```
 
     </div>

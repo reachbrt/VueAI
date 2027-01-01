@@ -1,28 +1,110 @@
 <template>
-  <div class="ai-chat-window" :class="{ 'ai-chat-window--dark': theme === 'dark' }">
+  <div class="ai-chat-window" :class="{ 'ai-chat-window--dark': theme === 'dark', 'ai-chat-window--rtl': rtl }" :dir="rtl ? 'rtl' : 'ltr'">
     <div class="ai-chat-window__header">
       <slot name="header">
         <h3 class="ai-chat-window__title">{{ title }}</h3>
       </slot>
+      <div class="ai-chat-window__toolbar">
+        <input
+          v-model="threadQuery"
+          class="ai-chat-window__search"
+          type="search"
+          placeholder="Search this thread"
+          aria-label="Search this thread"
+        />
+        <button type="button" class="ai-chat-window__tool" :disabled="!messages.length || isLoading" @click="regenerateLast">
+          Regenerate
+        </button>
+        <button type="button" class="ai-chat-window__tool" :disabled="!messages.length" @click="downloadThread">
+          Export
+        </button>
+        <button v-if="isLoading" type="button" class="ai-chat-window__tool" @click="stopGeneration">
+          Stop
+        </button>
+      </div>
+      <div class="ai-chat-window__scrape">
+        <input
+          v-model="pageUrl"
+          class="ai-chat-window__search"
+          type="url"
+          placeholder="Add a page URL to this chat"
+          aria-label="Page URL"
+        />
+        <button type="button" class="ai-chat-window__tool" :disabled="!pageUrl.trim() || scraping" @click="addPage">
+          {{ scraping ? 'Reading…' : 'Scrape page' }}
+        </button>
+      </div>
+      <p v-if="scrapeNote" class="ai-chat-window__scrape-note">{{ scrapeNote }}</p>
+      <div v-if="pinnedMessages.length" class="ai-chat-window__pins" aria-label="Pinned messages">
+        <button
+          v-for="message in pinnedMessages"
+          :key="`pin-${message.id}`"
+          type="button"
+          class="ai-chat-window__pin"
+          @click="scrollToMessage(message.id)"
+        >
+          {{ message.content }}
+        </button>
+      </div>
     </div>
 
     <div class="ai-chat-window__messages" ref="messagesContainer">
-      <template v-for="(message, index) in messages" :key="message.id || index">
+      <button
+        v-if="hiddenEarlierCount > 0"
+        type="button"
+        class="ai-chat-window__load-earlier"
+        @click="loadEarlier"
+      >
+        Load earlier messages ({{ hiddenEarlierCount }})
+      </button>
+
+      <div v-if="!pagedMessages.length && !isLoading" class="ai-chat-window__empty">
+        <slot name="empty">
+          <strong>{{ emptyTitle }}</strong>
+          <span>{{ emptyText || texts.noMessages }}</span>
+        </slot>
+      </div>
+
+      <template v-for="(message, index) in pagedMessages" :key="message.id || index">
+        <div
+          v-if="showTimeBreaks && shouldShowTimeBreak(index)"
+          class="ai-chat-window__time-break"
+        >
+          {{ formatTimeBreak(message.timestamp) }}
+        </div>
         <slot
           v-if="message.role === 'user'"
           name="user-message"
           :message="message"
           :index="index"
         >
-          <div class="ai-chat-window__message ai-chat-window__message--user">
+          <div
+            class="ai-chat-window__message ai-chat-window__message--user"
+            :data-message-id="message.id"
+          >
             <div v-if="showAvatars" class="ai-chat-window__avatar ai-chat-window__avatar--user">
-              <img v-if="userAvatar" :src="userAvatar" alt="User" />
-              <div v-else class="ai-chat-window__avatar-placeholder">U</div>
+              <img v-if="userAvatar" :src="userAvatar" :alt="userName" />
+              <div v-else class="ai-chat-window__avatar-placeholder">{{ initials(userName) }}</div>
             </div>
             <div class="ai-chat-window__message-content">
-              <div class="ai-chat-window__message-text">{{ message.content }}</div>
-              <div v-if="showTimestamps && message.timestamp" class="ai-chat-window__message-timestamp">
-                {{ formatTimestamp(message.timestamp) }}
+              <div class="ai-chat-window__message-author">{{ message.authorName || userName }}</div>
+              <div v-if="message.forwarded" class="ai-chat-window__forwarded">Forwarded</div>
+              <div v-if="message.replyTo" class="ai-chat-window__reply-quote">{{ message.replyTo.content }}</div>
+              <div class="ai-chat-window__message-text" v-html="formatMessage(message.content)"></div>
+              <div class="ai-chat-window__message-meta">
+                <span v-if="showTimestamps && message.timestamp" class="ai-chat-window__message-timestamp">
+                  {{ formatTimestamp(message.timestamp) }}
+                </span>
+                <span v-if="showMessageStatus && message.status" class="ai-chat-window__message-status">
+                  {{ message.status }}
+                </span>
+              </div>
+              <div v-if="showMessageActions" class="ai-chat-window__message-actions">
+                <button v-if="showCopyButton" type="button" @click="copyToClipboard(message.content)">Copy</button>
+                <button type="button" @click="startReply(message)">Reply</button>
+                <button type="button" @click="togglePin(message.id || '')">{{ message.pinned ? 'Unpin' : 'Pin' }}</button>
+                <button type="button" @click="startForward(message)">Forward</button>
+                <button type="button" @click="deleteMessage(message.id || '')">Delete</button>
               </div>
             </div>
           </div>
@@ -34,18 +116,36 @@
           :message="message"
           :index="index"
         >
-          <div class="ai-chat-window__message ai-chat-window__message--assistant">
+          <div
+            class="ai-chat-window__message ai-chat-window__message--assistant"
+            :data-message-id="message.id"
+          >
             <div v-if="showAvatars" class="ai-chat-window__avatar ai-chat-window__avatar--assistant">
-              <img v-if="assistantAvatar" :src="assistantAvatar" alt="Assistant" />
-              <div v-else class="ai-chat-window__avatar-placeholder">A</div>
+              <img v-if="assistantAvatar" :src="assistantAvatar" :alt="assistantName" />
+              <div v-else class="ai-chat-window__avatar-placeholder">{{ initials(assistantName) }}</div>
             </div>
             <div class="ai-chat-window__message-content">
+              <div class="ai-chat-window__message-author">{{ message.authorName || assistantName }}</div>
+              <div v-if="message.forwarded" class="ai-chat-window__forwarded">Forwarded</div>
+              <div v-if="message.replyTo" class="ai-chat-window__reply-quote">{{ message.replyTo.content }}</div>
               <div class="ai-chat-window__message-text" v-html="formatMessage(message.content)"></div>
-              <div v-if="showTimestamps && message.timestamp" class="ai-chat-window__message-timestamp">
-                {{ formatTimestamp(message.timestamp) }}
+              <div class="ai-chat-window__message-meta">
+                <span v-if="showTimestamps && message.timestamp" class="ai-chat-window__message-timestamp">
+                  {{ formatTimestamp(message.timestamp) }}
+                </span>
+                <span v-if="showMessageStatus && message.status" class="ai-chat-window__message-status">
+                  {{ message.status }}
+                </span>
+              </div>
+              <div v-if="showMessageActions" class="ai-chat-window__message-actions">
+                <button v-if="showCopyButton" type="button" @click="copyToClipboard(message.content)">{{ texts.copyButton }}</button>
+                <button type="button" @click="startReply(message)">Reply</button>
+                <button type="button" @click="togglePin(message.id || '')">{{ message.pinned ? 'Unpin' : 'Pin' }}</button>
+                <button type="button" @click="startForward(message)">Forward</button>
+                <button type="button" @click="deleteMessage(message.id || '')">Delete</button>
               </div>
               <button
-                v-if="showCopyButton"
+                v-if="showCopyButton && !showMessageActions"
                 class="ai-chat-window__copy-button"
                 @click="copyToClipboard(message.content)"
               >
@@ -70,7 +170,20 @@
         </slot>
       </template>
 
-      <div v-if="isLoading" class="ai-chat-window__loading">
+      <div v-if="isLoading && showTypingIndicator" class="ai-chat-window__typing" aria-live="polite">
+        <slot name="typing">
+          <div v-if="showAvatars" class="ai-chat-window__avatar ai-chat-window__avatar--assistant">
+            <img v-if="assistantAvatar" :src="assistantAvatar" :alt="assistantName" />
+            <div v-else class="ai-chat-window__avatar-placeholder">{{ initials(assistantName) }}</div>
+          </div>
+          <div class="ai-chat-window__typing-bubble">
+            <span></span><span></span><span></span>
+            <em>{{ texts.typing || loadingText }}</em>
+          </div>
+        </slot>
+      </div>
+
+      <div v-else-if="isLoading" class="ai-chat-window__loading">
         <slot name="loading">
           <div class="ai-chat-window__loading-text">{{ texts.typing || loadingText }}</div>
         </slot>
@@ -79,6 +192,7 @@
       <div v-if="error" class="ai-chat-window__error">
         <slot name="error" :error="error">
           <div class="ai-chat-window__error-text">{{ texts.error || errorText }}</div>
+          <button type="button" class="ai-chat-window__tool" @click="regenerateLast">{{ texts.retryButton }}</button>
         </slot>
       </div>
 
@@ -95,6 +209,25 @@
     </div>
 
     <div class="ai-chat-window__input-container">
+      <div v-if="showSuggestions && suggestions.length" class="ai-chat-window__suggestions" role="list" aria-label="Suggested replies">
+        <button
+          v-for="suggestion in suggestions"
+          :key="suggestion"
+          type="button"
+          class="ai-chat-window__suggestion"
+          @click="applySuggestion(suggestion)"
+        >
+          {{ suggestion }}
+        </button>
+      </div>
+      <div v-if="replyTarget" class="ai-chat-window__composer-banner">
+        <span>Replying to {{ replyTarget.role }}: {{ replyTarget.content }}</span>
+        <button type="button" @click="replyTarget = null">Cancel</button>
+      </div>
+      <div v-if="forwardTarget" class="ai-chat-window__composer-banner">
+        <span>Forwarding: {{ forwardTarget.content }}</span>
+        <button type="button" @click="forwardTarget = null">Cancel</button>
+      </div>
       <slot name="input" :input="userInput" :send-message="handleSendMessage">
         <div class="ai-chat-window__input-wrapper">
           <!-- Attachment button -->
@@ -138,7 +271,7 @@
           <button
             class="ai-chat-window__send-button"
             @click="handleSendMessage"
-            :disabled="isLoading || isProcessingAttachments || (!userInput.trim() && attachments.length === 0)"
+            :disabled="isLoading || isProcessingAttachments || (!userInput.trim() && attachments.length === 0 && !forwardTarget)"
             :title="texts.sendButton"
           >
             <svg v-if="!isLoading" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -235,6 +368,7 @@ import { ref, computed, watch, nextTick, onMounted, PropType } from 'vue';
 import { AIClient, AIProvider } from '@aivue/core';
 import { useChatEngine, Message } from '../composables/useChatEngine';
 import { formatMarkdown } from '../utils/markdown';
+import { fetchUrlContent } from '../utils/rag';
 
 // Define props with TypeScript
 const props = defineProps({
@@ -369,6 +503,58 @@ const props = defineProps({
   persistenceKey: {
     type: String,
     default: null
+  },
+  suggestions: {
+    type: Array as PropType<string[]>,
+    default: () => []
+  },
+  showSuggestions: {
+    type: Boolean,
+    default: true
+  },
+  showTimeBreaks: {
+    type: Boolean,
+    default: true
+  },
+  showTypingIndicator: {
+    type: Boolean,
+    default: true
+  },
+  showMessageStatus: {
+    type: Boolean,
+    default: true
+  },
+  showMessageActions: {
+    type: Boolean,
+    default: true
+  },
+  userName: {
+    type: String,
+    default: 'You'
+  },
+  assistantName: {
+    type: String,
+    default: 'Assistant'
+  },
+  emptyTitle: {
+    type: String,
+    default: 'Start a conversation'
+  },
+  emptyText: {
+    type: String,
+    default: 'Ask a question, pick a suggestion, or scrape a page into this chat.'
+  },
+  pageSize: {
+    type: Number,
+    default: 30
+  },
+  rtl: {
+    type: Boolean,
+    default: false
+  },
+  timestampFormat: {
+    type: String,
+    default: ''
   }
 });
 
@@ -568,19 +754,78 @@ const {
   isLoading,
   error,
   sendMessage,
-  clearMessages
+  stopGeneration,
+  regenerateLast,
+  exportMarkdown,
+  searchMessages,
+  clearMessages,
+  deleteMessage,
+  togglePin
 } = useChatEngine(chatOptions.value);
+
+const threadQuery = ref('');
+const pageUrl = ref('');
+const scraping = ref(false);
+const scrapeNote = ref('');
+const visibleMessages = computed(() => searchMessages(threadQuery.value));
+const loadedCount = ref(props.pageSize || 0);
+const replyTarget = ref<Message | null>(null);
+const forwardTarget = ref<Message | null>(null);
+const pinnedMessages = computed(() => messages.value.filter((message) => message.pinned));
+const pagedMessages = computed(() => {
+  const all = visibleMessages.value;
+  if (!props.pageSize || threadQuery.value.trim() || all.length <= loadedCount.value) return all;
+  return all.slice(all.length - loadedCount.value);
+});
+const hiddenEarlierCount = computed(() => Math.max(0, visibleMessages.value.length - pagedMessages.value.length));
+
+const downloadThread = () => {
+  const blob = new Blob([exportMarkdown()], { type: 'text/markdown' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'chat-thread.md';
+  link.click();
+  URL.revokeObjectURL(url);
+};
+
+const addPage = async () => {
+  const url = pageUrl.value.trim();
+  if (!url) return;
+  scraping.value = true;
+  scrapeNote.value = '';
+  try {
+    const text = await fetchUrlContent(url);
+    const excerpt = text.replace(/\s+/g, ' ').trim().slice(0, 4000);
+    await sendMessage(`Use this page as context.\nSource: ${url}\n\n${excerpt}`);
+    scrapeNote.value = `Added ${url}`;
+    pageUrl.value = '';
+  } catch (err) {
+    scrapeNote.value = err instanceof Error ? err.message : 'Could not read that page';
+  } finally {
+    scraping.value = false;
+  }
+};
 
 // Handle sending messages
 const handleSendMessage = async () => {
-  if ((!userInput.value.trim() && attachments.value.length === 0) || isLoading.value) return;
+  if ((!userInput.value.trim() && attachments.value.length === 0 && !forwardTarget.value) || isLoading.value) return;
 
   const message = userInput.value;
   const messageAttachments = [...attachments.value];
+  const extra = {
+    replyTo: replyTarget.value
+      ? { id: replyTarget.value.id, role: replyTarget.value.role, content: replyTarget.value.content }
+      : undefined,
+    forwarded: !!forwardTarget.value
+  };
 
   // Clear input and attachments
   userInput.value = '';
   attachments.value = [];
+  replyTarget.value = null;
+  const forwarded = forwardTarget.value;
+  forwardTarget.value = null;
 
   try {
     // If there are attachments, process them and create enhanced message
@@ -588,12 +833,12 @@ const handleSendMessage = async () => {
       isProcessingAttachments.value = true;
       const processedMessage = await processAttachmentsAndMessage(message, messageAttachments);
       isProcessingAttachments.value = false;
-      await sendMessage(processedMessage);
+      await sendMessage(forwarded ? `Forwarded:\n${forwarded.content}\n\n${processedMessage}` : processedMessage, extra);
 
       // Emit attachment event for custom handling
       emit('attachments-sent', { attachments: messageAttachments, message });
     } else {
-      await sendMessage(message);
+      await sendMessage(forwarded ? `Forwarded:\n${forwarded.content}\n\n${message}` : message, extra);
     }
   } catch (err) {
     isProcessingAttachments.value = false;
@@ -823,7 +1068,62 @@ const formatMessage = (content: string): string => {
 const formatTimestamp = (timestamp?: Date): string => {
   if (!timestamp) return '';
   const date = new Date(timestamp);
+  if (props.timestampFormat === 'time') return date.toLocaleTimeString();
+  if (props.timestampFormat === 'datetime') return date.toLocaleString();
   return date.toLocaleTimeString();
+};
+
+const initials = (name: string): string => {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return '?';
+  return parts.slice(0, 2).map((part) => part[0]?.toUpperCase() || '').join('');
+};
+
+const dateKey = (timestamp?: Date): string => {
+  const date = timestamp ? new Date(timestamp) : new Date();
+  return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+};
+
+const shouldShowTimeBreak = (index: number): boolean => {
+  if (index === 0) return true;
+  return dateKey(pagedMessages.value[index]?.timestamp) !== dateKey(pagedMessages.value[index - 1]?.timestamp);
+};
+
+const formatTimeBreak = (timestamp?: Date): string => {
+  const date = timestamp ? new Date(timestamp) : new Date();
+  const today = new Date();
+  const yesterday = new Date();
+  yesterday.setDate(today.getDate() - 1);
+  if (dateKey(date) === dateKey(today)) return 'Today';
+  if (dateKey(date) === dateKey(yesterday)) return 'Yesterday';
+  return date.toLocaleDateString();
+};
+
+const loadEarlier = () => {
+  loadedCount.value += props.pageSize || 30;
+};
+
+const startReply = (message: Message) => {
+  replyTarget.value = message;
+  forwardTarget.value = null;
+  inputElement.value?.focus();
+};
+
+const startForward = (message: Message) => {
+  forwardTarget.value = message;
+  replyTarget.value = null;
+  inputElement.value?.focus();
+};
+
+const applySuggestion = async (suggestion: string) => {
+  userInput.value = suggestion;
+  await handleSendMessage();
+};
+
+const scrollToMessage = (id?: string) => {
+  if (!id) return;
+  const node = messagesContainer.value?.querySelector(`[data-message-id="${id}"]`);
+  node?.scrollIntoView({ block: 'center' });
 };
 
 // Copy message content to clipboard
@@ -886,6 +1186,197 @@ onMounted(() => {
 .ai-chat-window__header {
   padding: 12px 16px;
   border-bottom: 1px solid var(--aivue-chat-border, #e0e0e0);
+}
+
+.ai-chat-window__toolbar,
+.ai-chat-window__scrape {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ai-chat-window__search {
+  flex: 1;
+  min-width: 140px;
+  border: 1px solid var(--aivue-chat-border, #e0e0e0);
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: var(--aivue-chat-input-bg, #ffffff);
+  color: inherit;
+}
+
+.ai-chat-window__tool {
+  border: 1px solid var(--aivue-chat-border, #e0e0e0);
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ai-chat-window__tool:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.ai-chat-window__scrape-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--aivue-chat-muted, #666666);
+}
+
+.ai-chat-window__pins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.ai-chat-window__pin {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border: 1px solid var(--aivue-chat-border, #e0e0e0);
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: rgba(5, 150, 105, 0.08);
+  color: inherit;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.ai-chat-window__load-earlier,
+.ai-chat-window__empty {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin: 8px 0 16px;
+  text-align: center;
+}
+
+.ai-chat-window__load-earlier {
+  width: 100%;
+  border: 1px dashed var(--aivue-chat-border, #e0e0e0);
+  border-radius: 10px;
+  padding: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ai-chat-window__empty span,
+.ai-chat-window__message-author,
+.ai-chat-window__forwarded,
+.ai-chat-window__message-status {
+  color: var(--aivue-chat-muted, #666666);
+  font-size: 11px;
+}
+
+.ai-chat-window__time-break {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 14px;
+  color: var(--aivue-chat-muted, #666666);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ai-chat-window__time-break::before,
+.ai-chat-window__time-break::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--aivue-chat-border, #e0e0e0);
+}
+
+.ai-chat-window__reply-quote {
+  margin-bottom: 6px;
+  padding: 6px 8px;
+  border-left: 3px solid #059669;
+  background: rgba(5, 150, 105, 0.08);
+  font-size: 12px;
+}
+
+.ai-chat-window__message-meta,
+.ai-chat-window__message-actions,
+.ai-chat-window__suggestions,
+.ai-chat-window__composer-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.ai-chat-window__message-actions {
+  margin-top: 6px;
+}
+
+.ai-chat-window__message-actions button,
+.ai-chat-window__suggestion,
+.ai-chat-window__composer-banner button {
+  border: 1px solid var(--aivue-chat-border, #e0e0e0);
+  border-radius: 999px;
+  padding: 2px 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.ai-chat-window__suggestions,
+.ai-chat-window__composer-banner {
+  margin-bottom: 8px;
+}
+
+.ai-chat-window__typing {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 8px 0 16px;
+}
+
+.ai-chat-window__typing-bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--aivue-chat-assistant-bg, #f5f5f5);
+}
+
+.ai-chat-window__typing-bubble span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #059669;
+  animation: typing-dot 1s infinite ease-in-out;
+}
+
+.ai-chat-window__typing-bubble span:nth-child(2) { animation-delay: 0.15s; }
+.ai-chat-window__typing-bubble span:nth-child(3) { animation-delay: 0.3s; }
+
+.ai-chat-window__typing-bubble em {
+  margin-left: 6px;
+  font-style: normal;
+  font-size: 12px;
+  color: var(--aivue-chat-muted, #666666);
+}
+
+@keyframes typing-dot {
+  0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-2px); }
+}
+
+.ai-chat-window--rtl .ai-chat-window__message--user {
+  justify-content: flex-start;
+}
+
+.ai-chat-window--rtl .ai-chat-window__message--assistant {
+  justify-content: flex-end;
 }
 
 .ai-chat-window__title {

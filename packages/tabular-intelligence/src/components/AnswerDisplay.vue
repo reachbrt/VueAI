@@ -18,6 +18,7 @@
     <div class="ti-answer-text">
       {{ answer.text }}
     </div>
+    <button type="button" class="ti-toggle-btn" @click="copyAnswer">Copy answer</button>
 
     <div v-if="answer.isApproximate" class="ti-approximate-notice">
       ℹ️ This answer is based on sampled data and may be approximate.
@@ -82,6 +83,10 @@ const showSupporting = ref(false);
 function formatTimestamp(timestamp: Date): string {
   const date = new Date(timestamp);
   return date.toLocaleTimeString();
+}
+
+async function copyAnswer() {
+  await navigator.clipboard.writeText(props.answer.text);
 }
 </script>
 

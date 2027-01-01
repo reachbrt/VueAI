@@ -1,6 +1,6 @@
 {
   "name": "@aivue/gantt",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Project timeline for Vue with task hierarchy, dependencies, progress, and an AI prompt that can edit and explain the plan",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
@@ -54,7 +54,9 @@
     "vue": "^2.6.0 || ^3.0.0"
   },
   "peerDependenciesMeta": {
-    "@aivue/core": { "optional": true }
+    "@aivue/core": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.0.0",

@@ -16,6 +16,10 @@
         <a href="#gantt">Gantt</a>
         <a href="#agent">Agent</a>
         <a href="#controls">Controls</a>
+        <a href="#chatbot-demo">Chat</a>
+        <a href="#mcp-demo">MCP</a>
+        <a href="#scraper-demo">Scrape</a>
+        <a href="#suite">Suite</a>
         <a href="#packages">Packages</a>
         <button type="button" @click="library = true">Library</button>
         <a class="nav-cta" href="https://github.com/reachbrt/VueAI"><Icon name="github" /> GitHub</a>
@@ -40,24 +44,9 @@
         <div class="hero-stage">
           <div class="hero-grid" aria-hidden="true" />
           <HeroCanvas />
-          <div class="orbit" aria-hidden="true">
-            <article class="slab slab-back">
-              <p><Icon name="database" /> Shared state</p>
-              <strong>filter = overdue</strong>
-              <span>The table and the thread read the same object.</span>
-            </article>
-            <article class="slab slab-mid">
-              <p><Icon name="tool" /> Tool</p>
-              <strong>filter_invoices</strong>
-              <span>{"status":"overdue"} · 2 rows</span>
-            </article>
-            <article class="slab slab-front">
-              <p><Icon name="approval" /> Approval</p>
-              <strong>Refund invoice 1042</strong>
-              <span>Waiting. The agent does not send it alone.</span>
-            </article>
-          </div>
+          <ControlCloud />
         </div>
+        <p class="hero-hint">Hover a control, or wait for the tour to name each one.</p>
       </section>
 
       <section class="section" aria-label="How a run moves">
@@ -146,7 +135,15 @@
             <p class="kicker"><span>[ 007 ]</span> Controls</p>
             <h2>Controls, <em>each on its own.</em></h2>
           </div>
-          <p>These are the pieces inside the agent panel. Place one in a page, or let the runtime compose them. The cards below are the exported components, not a mock.</p>
+          <p>Every control in the suite sits in this one list. Each card names the piece, the package, and a short description of what it does on the page.</p>
+        </div>
+        <div class="control-index">
+          <article v-for="item in packages" :key="item.name">
+            <div class="badge"><Icon :name="packageIcons[item.name] || 'orbit'" /></div>
+            <p>{{ item.group }} · {{ item.name }}</p>
+            <h3>{{ item.controls }}</h3>
+            <span>{{ item.text }}</span>
+          </article>
         </div>
         <div class="control-index">
           <article v-for="control in controls" :key="control.name">
@@ -165,7 +162,7 @@
             <p class="kicker"><span>[ 008 ]</span> Packages</p>
             <h2>Every package.</h2>
           </div>
-          <p>{{ packages.length }} packages, from the runtime to the field the user is typing in. Open a card for the npm page and its README.</p>
+          <p>{{ packages.length }} packages, from the runtime to the field the user is typing in. Open a card for the npm page and its README. The suite atlas below shows the extra on each control.</p>
         </div>
         <div class="package-grid">
           <a
@@ -183,6 +180,8 @@
           </a>
         </div>
       </section>
+
+      <SuiteAtlas />
     </main>
 
     <footer class="site-footer">
@@ -205,8 +204,10 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, ref, watch } from 'vue';
 import AgentStage from './AgentStage.vue';
+import ControlCloud from './ControlCloud.vue';
 import ControlGallery from './ControlGallery.vue';
 import HeroCanvas from './HeroCanvas.vue';
+import SuiteAtlas from './SuiteAtlas.vue';
 import Icon from './Icon.vue';
 import { AIClient } from '@aivue/core';
 import { AiSpreadsheet, createWorkbook, sheetFromRows } from '@aivue/spreadsheet';

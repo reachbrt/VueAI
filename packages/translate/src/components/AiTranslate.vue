@@ -42,6 +42,9 @@
       <button type="button" class="aivue-translate__btn aivue-translate__btn--ghost" :disabled="!result" @click="copy">
         Copy
       </button>
+      <button type="button" class="aivue-translate__btn aivue-translate__btn--ghost" :disabled="!result" @click="download">
+        Download
+      </button>
       <button type="button" class="aivue-translate__btn aivue-translate__btn--ghost" @click="clearAll">Clear</button>
     </div>
 
@@ -132,6 +135,17 @@ export default {
       await navigator.clipboard.writeText(result.value.translatedText);
     };
 
+    const download = () => {
+      if (!result.value) return;
+      const blob = new Blob([result.value.translatedText], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'translation.txt';
+      link.click();
+      URL.revokeObjectURL(url);
+    };
+
     const clearAll = () => {
       clear();
       emit('update:modelValue', '');
@@ -153,6 +167,7 @@ export default {
       onFormality,
       run,
       copy,
+      download,
       clearAll
     };
   }

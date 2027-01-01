@@ -1,6 +1,6 @@
 {
   "name": "@aivue/cli",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Scaffold VueAI agent panels and a Nuxt plugin",
   "type": "module",
   "bin": {

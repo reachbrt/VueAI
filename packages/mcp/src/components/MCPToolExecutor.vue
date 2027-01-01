@@ -15,13 +15,21 @@
         </button>
       </div>
 
-      <div v-if="tools.length === 0" class="mcp-empty">
+      <input
+        v-model="toolQuery"
+        class="mcp-input"
+        type="search"
+        placeholder="Search tools, including scrape or fetch"
+        aria-label="Search MCP tools"
+      />
+
+      <div v-if="filteredTools.length === 0" class="mcp-empty">
         <p>No tools available</p>
       </div>
 
       <div v-else class="mcp-tools-list">
         <div
-          v-for="tool in tools"
+          v-for="tool in filteredTools"
           :key="tool.name"
           class="mcp-tool-card"
           :class="{ 'mcp-tool-selected': selectedTool?.name === tool.name }"
@@ -75,6 +83,7 @@
 
         <div v-if="result" class="mcp-result">
           <h5>Result:</h5>
+          <button type="button" class="mcp-btn mcp-btn-secondary" @click="copyResult">Copy result</button>
           <div v-if="result.isError" class="mcp-error">
             <p>Error occurred during execution</p>
           </div>
@@ -97,7 +106,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+import { ref, computed, getCurrentInstance } from 'vue';
 import type { MCPTool, MCPToolResult } from '../types';
 
 interface Props {
@@ -105,6 +114,7 @@ interface Props {
   connected: boolean;
   loading?: boolean;
   error?: Error | null;
+  execute?: (toolCall: { name: string; arguments: Record<string, any> }) => MCPToolResult | Promise<MCPToolResult>;
 }
 
 interface Emits {
@@ -119,11 +129,20 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 const emit = defineEmits<Emits>();
+const instance = getCurrentInstance();
 
 const selectedTool = ref<MCPTool | null>(null);
 const toolInputs = ref<Record<string, any>>({});
 const executing = ref(false);
 const result = ref<MCPToolResult | null>(null);
+const toolQuery = ref('');
+const filteredTools = computed(() => {
+  const needle = toolQuery.value.trim().toLowerCase();
+  if (!needle) return props.tools;
+  return props.tools.filter((tool) =>
+    `${tool.name} ${tool.description || ''}`.toLowerCase().includes(needle)
+  );
+});
 
 const selectTool = (tool: MCPTool) => {
   selectedTool.value = tool;
@@ -147,16 +166,53 @@ const executeTool = async () => {
   executing.value = true;
   result.value = null;
 
+  const toolCall = {
+    name: selectedTool.value.name,
+    arguments: toolInputs.value,
+  };
+
   try {
-    result.value = await emit('execute', {
-      name: selectedTool.value.name,
-      arguments: toolInputs.value,
-    });
+    result.value = await resolveExecuteResult(toolCall);
   } catch (err) {
     console.error('Tool execution failed:', err);
+    result.value = {
+      isError: true,
+      content: [{ type: 'text', text: err instanceof Error ? err.message : 'The tool failed' }]
+    };
   } finally {
     executing.value = false;
   }
+};
+
+async function resolveExecuteResult(toolCall: { name: string; arguments: Record<string, any> }): Promise<MCPToolResult | null> {
+  if (typeof props.execute === 'function') {
+    return await props.execute(toolCall);
+  }
+
+  const raw = instance?.vnode.props?.onExecute as
+    | ((call: typeof toolCall) => MCPToolResult | Promise<MCPToolResult>)
+    | Array<(call: typeof toolCall) => MCPToolResult | Promise<MCPToolResult>>
+    | undefined;
+  const handlers = Array.isArray(raw) ? raw : raw ? [raw] : [];
+  if (!handlers.length) {
+    emit('execute', toolCall);
+    return null;
+  }
+
+  let last: MCPToolResult | null = null;
+  for (const handler of handlers) {
+    const next = await handler(toolCall);
+    if (next) last = next;
+  }
+  return last;
+}
+
+const copyResult = async () => {
+  if (!result.value) return;
+  const text = result.value.content
+    .map((content) => (content.type === 'text' ? content.text : content.type))
+    .join('\n');
+  await navigator.clipboard.writeText(text);
 };
 </script>
 

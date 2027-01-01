@@ -126,6 +126,14 @@
 .aivue-sheet td.active { outline: 2px solid var(--sheet-accent); outline-offset: -2px; }
 .aivue-sheet td.selected { background: var(--sheet-select); }
 .aivue-sheet td.mark { box-shadow: inset 3px 0 0 var(--sheet-accent); }
+.aivue-sheet td.found { background: rgba(5, 150, 105, 0.12); }
+.aivue-sheet__find {
+  border: 1px solid var(--sheet-line, #e4e4e7);
+  border-radius: 8px;
+  padding: 4px 8px;
+  background: transparent;
+  color: inherit;
+}
 
 .aivue-sheet tr.frozen td,
 .aivue-sheet tr.frozen th {

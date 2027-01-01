@@ -1,6 +1,6 @@
 {
   "name": "@aivue/chatbot-storage",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Database integration and storage solutions for @aivue/chatbot",
   "main": "dist/index.js",
   "module": "dist/index.mjs",

@@ -2,6 +2,14 @@
 
 All notable changes to the @aivue/chatbot package will be documented in this file.
 
+## [Unreleased]
+
+### Added
+- Quick-reply suggestions above the composer
+- Time breaks, typing indicator, empty-chat welcome, and load earlier
+- Message status plus copy, reply, pin, forward, and delete actions
+- Optional RTL layout and author names with initials
+
 ## [2.0.0] - 2025-01-14
 
 ### 🚀 **MAJOR RELEASE: Enhanced AI Chatbot with Advanced Features**

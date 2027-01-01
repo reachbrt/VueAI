@@ -274,6 +274,13 @@ export async function fetchUrlContent(url: string): Promise<string> {
  * Convert HTML to plain text
  */
 function htmlToText(html: string): string {
+  const title = decodeHtml(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '');
+  const description = decodeHtml(
+    html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i)?.[1]
+    || html.match(/<meta[^>]+content=["']([^"']*)["'][^>]+name=["']description["']/i)?.[1]
+    || ''
+  );
+
   // Remove script and style tags with their content
   let text = html.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '');
   text = text.replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, '');
@@ -326,7 +333,27 @@ function htmlToText(html: string): string {
   text = text.replace(/^\s+|\s+$/gm, ''); // Trim lines
   text = text.trim();
 
-  return text;
+  const head = [title, description].filter(Boolean).join('\n');
+  if (head && text && !text.includes(title) && title) {
+    return `${head}\n\n${text}`.trim();
+  }
+  if (head && !text) {
+    return head;
+  }
+  return text || head;
+}
+
+function decodeHtml(value: string): string {
+  return value
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 /**

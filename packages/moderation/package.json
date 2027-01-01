@@ -1,6 +1,6 @@
 {
   "name": "@aivue/moderation",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "AI content moderation for Vue — score UGC for hate, spam, violence, and more before publish",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
