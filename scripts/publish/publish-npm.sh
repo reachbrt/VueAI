@@ -73,7 +73,11 @@ for dir in "${PACKAGES[@]}"; do
   echo "Publishing $name@$version"
   (
     cd "$ROOT/packages/$dir"
-    npm publish --access public "${PROVENANCE[@]}"
+    if [[ ${#PROVENANCE[@]} -gt 0 ]]; then
+      npm publish --access public "${PROVENANCE[@]}"
+    else
+      npm publish --access public
+    fi
   )
 done
 
