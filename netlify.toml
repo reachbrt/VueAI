@@ -1,10 +1,16 @@
 [build]
   publish = "demo/dist"
-  command = "npm install && npm run build --workspace @aivue/summarizer && npm run build --workspace @aivue/translate && npm run build --workspace @aivue/moderation && npm run build --workspace @aivue/writer && npm run build --workspace @aivue/agent && npm run build --workspace @aivue/stream-markdown && cd demo && npm install && npm run build"
+  command = "npm install && npm run build --workspace @aivue/summarizer && npm run build --workspace @aivue/translate && npm run build --workspace @aivue/moderation && npm run build --workspace @aivue/writer && npm run build --workspace @aivue/agent && npm run build --workspace @aivue/stream-markdown && npm run build --workspace @aivue/spreadsheet && npm run build --workspace @aivue/gantt && cd demo && npm install && npm run build"
 
 [build.environment]
   NODE_VERSION = "20"
   NPM_FLAGS = "--production=false"
+
+[[redirects]]
+  from = "/openai/*"
+  to = "https://api.openai.com/:splat"
+  status = 200
+  force = true
 
 [[redirects]]
   from = "/*"

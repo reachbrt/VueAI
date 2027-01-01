@@ -101,6 +101,24 @@
             </div>
           </div>
 
+          <div class="package-card spreadsheet" @click="setActiveTab('spreadsheet')">
+            <div class="package-icon">▦</div>
+            <div class="package-details">
+              <h3>@aivue/spreadsheet</h3>
+              <p>Sheet with expressions and AI</p>
+              <span class="package-version">v1.0.0</span>
+            </div>
+          </div>
+
+          <div class="package-card gantt" @click="setActiveTab('gantt')">
+            <div class="package-icon">▤</div>
+            <div class="package-details">
+              <h3>@aivue/gantt</h3>
+              <p>Timeline with dependencies and AI</p>
+              <span class="package-version">v1.0.0</span>
+            </div>
+          </div>
+
           <div class="package-card image-caption" @click="setActiveTab('image-caption')">
             <div class="package-icon">🖼️</div>
             <div class="package-details">
@@ -693,6 +711,66 @@
         </div>
       </section>
 
+      <section v-if="activeTab === 'spreadsheet'" class="component-section">
+        <div class="demo-container">
+          <div class="component-hero">
+            <div class="component-hero-content">
+              <h2 class="component-hero-title">AI Spreadsheet</h2>
+              <p class="component-hero-description">
+                Edit cells, write expressions, switch the theme, and ask the sheet to total, sort, filter, or explain the rows.
+              </p>
+              <div class="component-hero-features">
+                <div class="hero-feature">
+                  <span class="hero-feature-icon">fx</span>
+                  <span class="hero-feature-text">Expressions</span>
+                </div>
+                <div class="hero-feature">
+                  <span class="hero-feature-icon">🎨</span>
+                  <span class="hero-feature-text">Theme</span>
+                </div>
+                <div class="hero-feature">
+                  <span class="hero-feature-icon">✨</span>
+                  <span class="hero-feature-text">Ask the sheet</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="component-demo">
+            <SpreadsheetDemo :aiClient="aiClient" />
+          </div>
+        </div>
+      </section>
+
+      <section v-if="activeTab === 'gantt'" class="component-section">
+        <div class="demo-container">
+          <div class="component-hero">
+            <div class="component-hero-content">
+              <h2 class="component-hero-title">AI Gantt</h2>
+              <p class="component-hero-description">
+                Expand the tree, edit dates, drag a bar, zoom the timeline, and ask the plan to explain, filter, or move the work.
+              </p>
+              <div class="component-hero-features">
+                <div class="hero-feature">
+                  <span class="hero-feature-icon">▤</span>
+                  <span class="hero-feature-text">Timeline</span>
+                </div>
+                <div class="hero-feature">
+                  <span class="hero-feature-icon">↗</span>
+                  <span class="hero-feature-text">Dependencies</span>
+                </div>
+                <div class="hero-feature">
+                  <span class="hero-feature-icon">✨</span>
+                  <span class="hero-feature-text">Ask the plan</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="component-demo">
+            <GanttDemo :aiClient="aiClient" />
+          </div>
+        </div>
+      </section>
+
       <section v-if="activeTab === 'voice-actions'" class="component-section">
         <div class="demo-container">
           <div class="component-hero">
@@ -915,6 +993,12 @@
             <a href="https://www.npmjs.com/package/@aivue/smart-datatable" target="_blank" class="footer-link">
               <span>📦</span> @aivue/smart-datatable
             </a>
+            <a href="https://www.npmjs.com/package/@aivue/spreadsheet" target="_blank" class="footer-link">
+              <span>📦</span> @aivue/spreadsheet
+            </a>
+            <a href="https://www.npmjs.com/package/@aivue/gantt" target="_blank" class="footer-link">
+              <span>📦</span> @aivue/gantt
+            </a>
             <a href="https://www.npmjs.com/package/@aivue/image-caption" target="_blank" class="footer-link">
               <span>📦</span> @aivue/image-caption
             </a>
@@ -964,6 +1048,8 @@ import NavBar from './components/NavBar.vue';
 import AutosuggestDemo from './components/AutosuggestDemo.vue';
 import SmartFormDemo from './components/SmartFormDemo.vue';
 import SmartDataTableDemo from './components/SmartDataTableDemo.vue';
+import SpreadsheetDemo from './components/SpreadsheetDemo.vue';
+import GanttDemo from './components/GanttDemo.vue';
 import VoiceActionsDemo from './components/VoiceActionsDemo.vue';
 import EmotionUIDemo from './components/EmotionUIDemo.vue';
 import DocIntelligenceDemo from './components/DocIntelligenceDemo.vue';
@@ -994,6 +1080,8 @@ export default {
     AutosuggestDemo,
     SmartFormDemo,
     SmartDataTableDemo,
+    SpreadsheetDemo,
+    GanttDemo,
     VoiceActionsDemo,
     EmotionUIDemo,
     DocIntelligenceDemo,
@@ -1078,6 +1166,16 @@ export default {
           id: 'smart-datatable',
           name: 'Smart DataTable',
           icon: '📋'
+        },
+        {
+          id: 'spreadsheet',
+          name: 'Spreadsheet',
+          icon: '▦'
+        },
+        {
+          id: 'gantt',
+          name: 'Gantt',
+          icon: '▤'
         },
         {
           id: 'voice-actions',
@@ -1212,6 +1310,32 @@ export default {
             { icon: '💡', text: 'Intelligent Feedback' },
             { icon: '🛠️', text: 'Customizable Fields' },
             { icon: '🔌', text: 'Easy Integration' }
+          ]
+        },
+        'spreadsheet': {
+          name: '@aivue/spreadsheet',
+          npmName: '@aivue/spreadsheet',
+          version: '1.0.0',
+          description: 'Excel-like sheet with expressions, formatting, CSV, theme, and a prompt that can total, sort, filter, and explain the rows.',
+          github: 'https://github.com/reachbrt/VueAI/tree/main/packages/spreadsheet',
+          features: [
+            { icon: 'fx', text: 'Expressions' },
+            { icon: '🎨', text: 'Theme' },
+            { icon: '✨', text: 'Ask the sheet' },
+            { icon: '📤', text: 'CSV' }
+          ]
+        },
+        'gantt': {
+          name: '@aivue/gantt',
+          npmName: '@aivue/gantt',
+          version: '1.0.0',
+          description: 'Project timeline with hierarchy, dependencies, zoom, critical path, CSV, and a prompt that can edit and explain the plan.',
+          github: 'https://github.com/reachbrt/VueAI/tree/main/packages/gantt',
+          features: [
+            { icon: '▤', text: 'Task tree' },
+            { icon: '↗', text: 'Dependencies' },
+            { icon: '✨', text: 'Ask the plan' },
+            { icon: '📤', text: 'CSV' }
           ]
         },
         'smart-datatable': {
@@ -1887,6 +2011,8 @@ export default {
         'autosuggest': 'Enhance user input with AI-powered suggestions that adapt to context and user behavior.',
         'smartform': 'Create intelligent forms with AI validation, suggestions, and data analysis capabilities.',
         'smart-datatable': 'Display and manage data with AI-powered sorting, filtering, search, and insights for data-heavy applications.',
+        'spreadsheet': 'Edit a sheet, write expressions, switch the theme, and ask the grid to total, sort, filter, and explain the rows.',
+        'gantt': 'Edit a project timeline, follow the dependencies, and ask the plan to explain, filter, or move the work.',
         'voice-actions': 'Control your application with voice commands using speech recognition, natural language processing, and AI-powered execution.',
         'emotion-ui': 'Create emotionally intelligent interfaces that adapt to user sentiment and provide empathetic responses.',
         'doc-intelligence': 'Upload PDFs/images and extract structured data from invoices, receipts, forms, and IDs with OCR and entity recognition.',

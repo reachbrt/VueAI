@@ -7,7 +7,7 @@
 <div align="center">
 
   <p>
-    <strong>27 production-ready AI components for Vue · Agent runtime · Vue 2 and Vue 3</strong>
+    <strong>29 production-ready AI components for Vue · Agent runtime · Vue 2 and Vue 3</strong>
   </p>
 
   <p>
@@ -49,7 +49,7 @@
 
 ## The suite
 
-One GitHub repository. Twenty-seven packages. The agent runs on the page, `@aivue/core` calls the model, and every other package is a feature you can place on its own.
+One GitHub repository. Twenty-nine packages. The agent runs on the page, `@aivue/core` calls the model, and every other package is a feature you can place on its own.
 
 <p align="center">
   <a href="https://aivue.netlify.app/#architecture">
@@ -166,7 +166,7 @@ Regular updates, bug fixes, and new features. Community-driven with responsive m
 
 | Metric | Value |
 |--------|-------|
-| 📦 **Total Packages** | 27 packages |
+| 📦 **Total Packages** | 29 packages |
 | 🚀 **npm organization** | [@aivue](https://www.npmjs.com/org/aivue) |
 | ⭐ **GitHub Stars** | ![GitHub Stars](https://img.shields.io/github/stars/reachbrt/VueAI?style=social&color=34d399&labelColor=09090b) |
 | 🍴 **Forks** | ![GitHub Forks](https://img.shields.io/github/forks/reachbrt/VueAI?style=social&color=34d399&labelColor=09090b) |
@@ -237,7 +237,7 @@ npm install @aivue/hierarchical-memory
 npm install @aivue/ai-360-generator
 
 # Or install the suite
-npm install @aivue/core @aivue/agent @aivue/stream-markdown @aivue/chatbot @aivue/chatbot-storage @aivue/browser-llm @aivue/mcp-client @aivue/writer @aivue/summarizer @aivue/translate @aivue/moderation @aivue/smart-datatable @aivue/tabular-intelligence @aivue/hierarchical-memory @aivue/doc-intelligence @aivue/image-caption @aivue/guided-form @aivue/smartform @aivue/autosuggest @aivue/predictive-input @aivue/voice-actions @aivue/smart-notify @aivue/emotion-ui @aivue/analytics @aivue/360-spin @aivue/ai-360-generator
+npm install @aivue/core @aivue/agent @aivue/stream-markdown @aivue/chatbot @aivue/chatbot-storage @aivue/browser-llm @aivue/mcp-client @aivue/writer @aivue/summarizer @aivue/translate @aivue/moderation @aivue/smart-datatable @aivue/spreadsheet @aivue/gantt @aivue/tabular-intelligence @aivue/hierarchical-memory @aivue/doc-intelligence @aivue/image-caption @aivue/guided-form @aivue/smartform @aivue/autosuggest @aivue/predictive-input @aivue/voice-actions @aivue/smart-notify @aivue/emotion-ui @aivue/analytics @aivue/360-spin @aivue/ai-360-generator
 ```
 
 </td>
@@ -315,6 +315,8 @@ vueai/
 │   ├── voice-actions/     # @aivue/voice-actions
 │   ├── analytics/         # @aivue/analytics
 │   ├── smart-datatable/   # @aivue/smart-datatable
+│   ├── spreadsheet/       # @aivue/spreadsheet
+│   ├── gantt/             # @aivue/gantt
 │   ├── 360-spin/          # @aivue/360-spin
 │   ├── browser-llm/       # @aivue/browser-llm
 │   ├── agent/             # @aivue/agent
@@ -796,6 +798,65 @@ function handlePrediction(prediction) {
 ```
 
   </div>
+  </div>
+
+  <div class="component-card">
+    <div class="card-header">
+      <img src="demo/src/assets/images/scene-signal.svg" width="60" height="60" alt="Spreadsheet">
+      <h3>@aivue/spreadsheet <a href="https://www.npmjs.com/package/@aivue/spreadsheet"><img src="https://img.shields.io/npm/v/@aivue/spreadsheet.svg?style=flat-square&color=34d399&labelColor=09090b" alt="npm version"></a></h3>
+    </div>
+    <div class="card-features">
+      <ul>
+        <li>Excel-like grid with a formula bar and sheet tabs</li>
+        <li>SUM, AVERAGE, COUNT, MIN, MAX, IF, and cell references</li>
+        <li>Formatting, sort, freeze, CSV import and export</li>
+        <li>Ask the sheet to total, sort, filter, highlight, or explain</li>
+      </ul>
+    </div>
+    <div class="card-code">
+
+```vue
+<script setup>
+import { AiSpreadsheet } from '@aivue/spreadsheet';
+import '@aivue/spreadsheet/style.css';
+</script>
+
+<template>
+  <AiSpreadsheet />
+</template>
+```
+
+    </div>
+  </div>
+
+  <div class="component-card">
+    <div class="card-header">
+      <img src="demo/src/assets/images/scene-signal.svg" width="60" height="60" alt="Gantt">
+      <h3>@aivue/gantt</h3>
+    </div>
+    <div class="card-features">
+      <ul>
+        <li>Task tree with expand, collapse, indent, and outdent</li>
+        <li>Timeline zoom, today marker, progress, milestones, and links</li>
+        <li>Assignee, duration, predecessors, weekend shading, resize, baseline, and sort</li>
+        <li>Edit, drag a bar, undo, redo, search, critical path, and CSV</li>
+        <li>Ask the timeline to explain, filter, mark done, assign, or shift dates</li>
+      </ul>
+    </div>
+    <div class="card-code">
+
+```vue
+<script setup>
+import { AiGantt } from '@aivue/gantt';
+import '@aivue/gantt/style.css';
+</script>
+
+<template>
+  <AiGantt />
+</template>
+```
+
+    </div>
   </div>
 
   <div class="component-card">

@@ -32,6 +32,8 @@ PACKAGES=(
   smart-notify
   voice-actions
   smart-datatable
+  spreadsheet
+  gantt
   360-spin
   browser-llm
   ai-360-generator

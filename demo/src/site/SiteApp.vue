@@ -12,6 +12,8 @@
       <a class="mark" href="#top"><Icon name="orbit" /> VueAI</a>
       <nav class="nav-links">
         <a href="#architecture">Architecture</a>
+        <a href="#spreadsheet">Spreadsheet</a>
+        <a href="#gantt">Gantt</a>
         <a href="#agent">Agent</a>
         <a href="#controls">Controls</a>
         <a href="#packages">Packages</a>
@@ -103,6 +105,22 @@
         </div>
       </section>
 
+      <section id="spreadsheet" class="section">
+        <div class="section-intro">
+          <h2>A sheet <em>you can ask.</em></h2>
+          <p>Edit cells, write an expression, switch the theme, and ask the sheet. Totals, sort, filter, and a short explanation land back on the same grid.</p>
+        </div>
+        <AiSpreadsheet :model-value="sheetBook" :client="sheetClient" />
+      </section>
+
+      <section id="gantt" class="section">
+        <div class="section-intro">
+          <h2>A timeline <em>you can ask.</em></h2>
+          <p>Expand the work, edit dates, drag or resize a bar, and ask the plan. Assignees, weekends, baseline, and the critical path stay on the same board.</p>
+        </div>
+        <AiGantt :model-value="ganttPlan" :client="sheetClient" />
+      </section>
+
       <section id="agent" class="section">
         <AgentStage />
       </section>
@@ -163,6 +181,11 @@ import AgentStage from './AgentStage.vue';
 import ControlGallery from './ControlGallery.vue';
 import HeroCanvas from './HeroCanvas.vue';
 import Icon from './Icon.vue';
+import { AIClient } from '@aivue/core';
+import { AiSpreadsheet, createWorkbook, sheetFromRows } from '@aivue/spreadsheet';
+import '@aivue/spreadsheet/style.css';
+import { AiGantt, studioLaunch } from '@aivue/gantt';
+import '@aivue/gantt/style.css';
 import { controls, packageIcons, packages, scenes, steps } from './packages';
 import heroArt from '../assets/images/scene-suite.svg';
 import chatbotArt from '../assets/images/scene-chat.svg';
@@ -186,6 +209,29 @@ const lanes = computed(() => laneOrder.map((name) => ({
   name,
   items: packages.filter((item) => item.group === name)
 })));
+
+const sheetKey = import.meta.env.VITE_OPENAI_API_KEY;
+const sheetClient = sheetKey
+  ? new AIClient({
+      provider: 'openai',
+      apiKey: sheetKey,
+      model: import.meta.env.VITE_OPENAI_MODEL || 'gpt-4o-mini',
+      baseUrl: '/openai/v1/chat/completions'
+    })
+  : undefined;
+
+const ganttPlan = studioLaunch();
+
+const sheetBook = createWorkbook([
+  sheetFromRows('Invoices', [
+    ['Customer', 'Status', 'Amount', 'Cost'],
+    ['Northwind', 'overdue', '1840', '920'],
+    ['Contoso', 'paid', '640', '210'],
+    ['Fabrikam', 'overdue', '420', '180'],
+    ['Adventure', 'open', '1280', '700'],
+    ['Litware', 'paid', '960', '410']
+  ])
+]);
 
 const LibraryApp = defineAsyncComponent(() => import('../App.vue'));
 const library = ref(false);

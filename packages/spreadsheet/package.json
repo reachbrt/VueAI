@@ -1,0 +1,68 @@
+{
+  "name": "@aivue/spreadsheet",
+  "version": "1.0.0",
+  "description": "Excel-like spreadsheet for Vue with formulas, formatting, CSV import and export, and an AI prompt that can sort, total, filter, and explain the sheet",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./style.css": "./dist/spreadsheet.css",
+    "./dist/spreadsheet.css": "./dist/spreadsheet.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "npm run clean && vite build",
+    "dev": "vite build --watch",
+    "clean": "rm -rf dist",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "vue",
+    "spreadsheet",
+    "excel",
+    "formula",
+    "csv",
+    "ai",
+    "aivue"
+  ],
+  "author": "reachbrt",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/reachbrt/VueAI.git",
+    "directory": "packages/spreadsheet"
+  },
+  "homepage": "https://aivue.netlify.app",
+  "bugs": {
+    "url": "https://github.com/reachbrt/VueAI/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@aivue/core": "^1.3.13",
+    "vue": "^2.6.0 || ^3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@aivue/core": { "optional": true }
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.0",
+    "typescript": "^5.3.0",
+    "vite": "^5.4.9",
+    "vite-plugin-dts": "^4.5.3",
+    "vitest": "^1.6.0",
+    "vue": "^3.5.0"
+  }
+}

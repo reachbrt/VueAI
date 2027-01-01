@@ -85,6 +85,18 @@ export const packages: PackageCard[] = [
     controls: 'AiSmartDataTable'
   },
   {
+    name: '@aivue/spreadsheet',
+    group: 'Data',
+    text: 'An Excel-like sheet with expressions, theme, CSV, and a prompt that can total, sort, and explain it.',
+    controls: 'AiSpreadsheet'
+  },
+  {
+    name: '@aivue/gantt',
+    group: 'Data',
+    text: 'A project timeline with hierarchy, assignees, dependencies, baseline, zoom, critical path, CSV, and a prompt that can edit the plan.',
+    controls: 'AiGantt'
+  },
+  {
     name: '@aivue/tabular-intelligence',
     group: 'Data',
     text: 'Statistics, charts, and models over rows you already have.',
@@ -184,6 +196,7 @@ export const packageIcons: Record<string, string> = {
   '@aivue/translate': 'translate',
   '@aivue/moderation': 'shield',
   '@aivue/smart-datatable': 'table',
+  '@aivue/spreadsheet': 'table',
   '@aivue/tabular-intelligence': 'chart',
   '@aivue/hierarchical-memory': 'tree',
   '@aivue/doc-intelligence': 'doc',
